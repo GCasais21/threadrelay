@@ -1,0 +1,11 @@
+node_modules/
+.demo-home/
+*.db
+*.db-wal
+*.db-shm
+# Never commit real exports, personal notes or credentials
+exports/
+private/
+*.local.json
+.env
+.env.*

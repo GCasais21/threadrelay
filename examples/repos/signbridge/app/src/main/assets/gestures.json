@@ -1,0 +1,5 @@
+{
+  "version": "0.4.3",
+  "bundled_offline": ["OLA", "OBRIGADO", "SIM", "NAO", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"],
+  "download_on_demand": ["BOM_DIA", "BOA_NOITE", "AJUDA", "AGUA", "M", "N", "O", "P"]
+}
