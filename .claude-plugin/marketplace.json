@@ -1,0 +1,11 @@
+{
+  "name": "threadrelay",
+  "owner": { "name": "GCasais21" },
+  "plugins": [
+    {
+      "name": "threadrelay",
+      "source": "./",
+      "description": "Recover past project decisions in Claude Code, with sources and optional Codex consultation."
+    }
+  ]
+}

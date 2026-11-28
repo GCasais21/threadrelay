@@ -1,0 +1,10 @@
+{
+  "name": "threadrelay",
+  "version": "0.1.0",
+  "description": "Recover past project decisions in Claude Code, with sources and optional Codex consultation.",
+  "author": { "name": "GCasais21" },
+  "homepage": "https://github.com/GCasais21/threadrelay",
+  "repository": "https://github.com/GCasais21/threadrelay",
+  "license": "GPL-3.0-only",
+  "keywords": ["memory", "decisions", "chatgpt", "mcp", "codex"]
+}

@@ -1,0 +1,766 @@
+[
+  {
+    "title": "Pisco — arquitetura de energia",
+    "create_time": 1773136800,
+    "update_time": 1773137160,
+    "mapping": {
+      "6a1f0c2e-0001-4d6e-9c11-pisco0000001-root": {
+        "id": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-root",
+        "message": null,
+        "parent": null,
+        "children": [
+          "6a1f0c2e-0001-4d6e-9c11-pisco0000001-sys"
+        ]
+      },
+      "6a1f0c2e-0001-4d6e-9c11-pisco0000001-sys": {
+        "id": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-sys",
+        "message": {
+          "id": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-sys",
+          "author": {
+            "role": "system"
+          },
+          "create_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              ""
+            ]
+          },
+          "metadata": {
+            "is_visually_hidden_from_conversation": true
+          }
+        },
+        "parent": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-root",
+        "children": [
+          "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m1"
+        ]
+      },
+      "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m1": {
+        "id": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m1",
+        "message": {
+          "id": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m1",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1773136800,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Para o Pisco (estação meteorológica portátil), que opções de carregamento faz sentido considerar?"
+            ]
+          },
+          "status": "finished_successfully",
+          "metadata": {}
+        },
+        "parent": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-sys",
+        "children": [
+          "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m2"
+        ]
+      },
+      "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m2": {
+        "id": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m2",
+        "message": {
+          "id": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m2",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1773136860,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Sugiro duas vias: USB-C com um carregador linear MCP73831, e carregamento indutivo Qi com um recetor BQ51013B ligado à mesma bateria LiPo de 1200 mAh. O módulo indutivo facilita a vedação IP65 porque elimina a porta exposta."
+            ]
+          },
+          "status": "finished_successfully",
+          "metadata": {}
+        },
+        "parent": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m1",
+        "children": [
+          "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m3"
+        ]
+      },
+      "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m3": {
+        "id": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m3",
+        "message": {
+          "id": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m3",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1773137100,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Gosto da ideia do indutivo por causa da vedação. Vamos considerar o módulo indutivo no primeiro protótipo."
+            ]
+          },
+          "status": "finished_successfully",
+          "metadata": {}
+        },
+        "parent": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m2",
+        "children": [
+          "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m4"
+        ]
+      },
+      "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m4": {
+        "id": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m4",
+        "message": {
+          "id": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m4",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1773137160,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Nesse caso o firmware deve ler o pino CHG do BQ51013B no GPIO 14 para mostrar o estado de carga."
+            ]
+          },
+          "status": "finished_successfully",
+          "metadata": {}
+        },
+        "parent": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m3",
+        "children": []
+      }
+    },
+    "moderation_results": [],
+    "current_node": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m4",
+    "conversation_id": "6a1f0c2e-0001-4d6e-9c11-pisco0000001",
+    "id": "6a1f0c2e-0001-4d6e-9c11-pisco0000001"
+  },
+  {
+    "title": "Pisco — revisão da BOM v1",
+    "create_time": 1780408800,
+    "update_time": 1780409460,
+    "mapping": {
+      "6a1f0c2e-0002-4d6e-9c11-pisco0000002-root": {
+        "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-root",
+        "message": null,
+        "parent": null,
+        "children": [
+          "6a1f0c2e-0002-4d6e-9c11-pisco0000002-sys"
+        ]
+      },
+      "6a1f0c2e-0002-4d6e-9c11-pisco0000002-sys": {
+        "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-sys",
+        "message": {
+          "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-sys",
+          "author": {
+            "role": "system"
+          },
+          "create_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              ""
+            ]
+          },
+          "metadata": {
+            "is_visually_hidden_from_conversation": true
+          }
+        },
+        "parent": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-root",
+        "children": [
+          "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m1"
+        ]
+      },
+      "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m1": {
+        "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m1",
+        "message": {
+          "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m1",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1780408800,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Estamos a fechar a BOM da v1 do Pisco. O custo está acima do previsto."
+            ]
+          },
+          "status": "finished_successfully",
+          "metadata": {}
+        },
+        "parent": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-sys",
+        "children": [
+          "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m2"
+        ]
+      },
+      "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m2": {
+        "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m2",
+        "message": {
+          "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m2",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1780408920,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Os itens mais caros são o recetor Qi BQ51013B com a bobina, e o sensor de partículas."
+            ]
+          },
+          "status": "finished_successfully",
+          "metadata": {}
+        },
+        "parent": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m1",
+        "children": [
+          "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m3",
+          "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m5"
+        ]
+      },
+      "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m3": {
+        "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m3",
+        "message": {
+          "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m3",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1780409280,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Decidimos manter o carregamento indutivo na v1, cortamos o sensor de partículas."
+            ]
+          },
+          "status": "finished_successfully",
+          "metadata": {}
+        },
+        "parent": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m2",
+        "children": [
+          "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m4"
+        ]
+      },
+      "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m4": {
+        "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m4",
+        "message": {
+          "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m4",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1780409340,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Ok, mantemos o BQ51013B e retiramos o sensor de partículas."
+            ]
+          },
+          "status": "finished_successfully",
+          "metadata": {}
+        },
+        "parent": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m3",
+        "children": []
+      },
+      "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m5": {
+        "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m5",
+        "message": {
+          "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m5",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1780409400,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Decidimos adiar o carregamento indutivo para a v2. Na v1 fica só USB-C com o MCP73831. O GPIO 14 fica livre para o botão de reset."
+            ]
+          },
+          "status": "finished_successfully",
+          "metadata": {}
+        },
+        "parent": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m2",
+        "children": [
+          "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m6"
+        ]
+      },
+      "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m6": {
+        "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m6",
+        "message": {
+          "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m6",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1780409460,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Entendido. Vou considerar a v1 sem BQ51013B; a vedação da porta USB-C passa a precisar de uma tampa de silicone."
+            ]
+          },
+          "status": "finished_successfully",
+          "metadata": {}
+        },
+        "parent": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m5",
+        "children": []
+      }
+    },
+    "moderation_results": [],
+    "current_node": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m6",
+    "conversation_id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002",
+    "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002"
+  },
+  {
+    "title": "Pisco — firmware dos sensores",
+    "create_time": 1782896400,
+    "update_time": 1782896580,
+    "mapping": {
+      "6a1f0c2e-0003-4d6e-9c11-pisco0000003-root": {
+        "id": "6a1f0c2e-0003-4d6e-9c11-pisco0000003-root",
+        "message": null,
+        "parent": null,
+        "children": [
+          "6a1f0c2e-0003-4d6e-9c11-pisco0000003-sys"
+        ]
+      },
+      "6a1f0c2e-0003-4d6e-9c11-pisco0000003-sys": {
+        "id": "6a1f0c2e-0003-4d6e-9c11-pisco0000003-sys",
+        "message": {
+          "id": "6a1f0c2e-0003-4d6e-9c11-pisco0000003-sys",
+          "author": {
+            "role": "system"
+          },
+          "create_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              ""
+            ]
+          },
+          "metadata": {
+            "is_visually_hidden_from_conversation": true
+          }
+        },
+        "parent": "6a1f0c2e-0003-4d6e-9c11-pisco0000003-root",
+        "children": [
+          "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m1"
+        ]
+      },
+      "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m1": {
+        "id": "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m1",
+        "message": {
+          "id": "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m1",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1782896400,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Qual o intervalo de amostragem para o BME280 no Pisco?"
+            ]
+          },
+          "status": "finished_successfully",
+          "metadata": {}
+        },
+        "parent": "6a1f0c2e-0003-4d6e-9c11-pisco0000003-sys",
+        "children": [
+          "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m2"
+        ]
+      },
+      "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m2": {
+        "id": "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m2",
+        "message": {
+          "id": "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m2",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1782896460,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Uma leitura a cada 60 s em modo forced mantém o consumo abaixo de 10 µA em média. Testei mentalmente o cálculo, mas convém medir com o PPK2."
+            ]
+          },
+          "status": "finished_successfully",
+          "metadata": {}
+        },
+        "parent": "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m1",
+        "children": [
+          "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m3"
+        ]
+      },
+      "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m3": {
+        "id": "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m3",
+        "message": {
+          "id": "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m3",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1782896580,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Fica decidido: amostragem de 60 s em modo forced."
+            ]
+          },
+          "status": "finished_successfully",
+          "metadata": {}
+        },
+        "parent": "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m2",
+        "children": []
+      }
+    },
+    "moderation_results": [],
+    "current_node": "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m3",
+    "conversation_id": "6a1f0c2e-0003-4d6e-9c11-pisco0000003",
+    "id": "6a1f0c2e-0003-4d6e-9c11-pisco0000003"
+  },
+  {
+    "title": "Receita de bacalhau à Brás",
+    "create_time": 1778007600,
+    "update_time": 1778007660,
+    "mapping": {
+      "6a1f0c2e-0004-4d6e-9c11-personal00004-root": {
+        "id": "6a1f0c2e-0004-4d6e-9c11-personal00004-root",
+        "message": null,
+        "parent": null,
+        "children": [
+          "6a1f0c2e-0004-4d6e-9c11-personal00004-sys"
+        ]
+      },
+      "6a1f0c2e-0004-4d6e-9c11-personal00004-sys": {
+        "id": "6a1f0c2e-0004-4d6e-9c11-personal00004-sys",
+        "message": {
+          "id": "6a1f0c2e-0004-4d6e-9c11-personal00004-sys",
+          "author": {
+            "role": "system"
+          },
+          "create_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              ""
+            ]
+          },
+          "metadata": {
+            "is_visually_hidden_from_conversation": true
+          }
+        },
+        "parent": "6a1f0c2e-0004-4d6e-9c11-personal00004-root",
+        "children": [
+          "6a1f0c2e-0004-4d6e-9c11-personal00004-m1"
+        ]
+      },
+      "6a1f0c2e-0004-4d6e-9c11-personal00004-m1": {
+        "id": "6a1f0c2e-0004-4d6e-9c11-personal00004-m1",
+        "message": {
+          "id": "6a1f0c2e-0004-4d6e-9c11-personal00004-m1",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1778007600,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Como faço bacalhau à Brás para quatro pessoas?"
+            ]
+          },
+          "status": "finished_successfully",
+          "metadata": {}
+        },
+        "parent": "6a1f0c2e-0004-4d6e-9c11-personal00004-sys",
+        "children": [
+          "6a1f0c2e-0004-4d6e-9c11-personal00004-m2"
+        ]
+      },
+      "6a1f0c2e-0004-4d6e-9c11-personal00004-m2": {
+        "id": "6a1f0c2e-0004-4d6e-9c11-personal00004-m2",
+        "message": {
+          "id": "6a1f0c2e-0004-4d6e-9c11-personal00004-m2",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1778007660,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Desfie 400 g de bacalhau demolhado, frite batata palha e envolva com 6 ovos batidos…"
+            ]
+          },
+          "status": "finished_successfully",
+          "metadata": {}
+        },
+        "parent": "6a1f0c2e-0004-4d6e-9c11-personal00004-m1",
+        "children": []
+      }
+    },
+    "moderation_results": [],
+    "current_node": "6a1f0c2e-0004-4d6e-9c11-personal00004-m2",
+    "conversation_id": "6a1f0c2e-0004-4d6e-9c11-personal00004",
+    "id": "6a1f0c2e-0004-4d6e-9c11-personal00004"
+  },
+  {
+    "title": "SignBridge — requisitos offline LGP",
+    "create_time": 1776268800,
+    "update_time": 1776269100,
+    "mapping": {
+      "6a1f0c2e-0005-4d6e-9c11-signbridge05-root": {
+        "id": "6a1f0c2e-0005-4d6e-9c11-signbridge05-root",
+        "message": null,
+        "parent": null,
+        "children": [
+          "6a1f0c2e-0005-4d6e-9c11-signbridge05-sys"
+        ]
+      },
+      "6a1f0c2e-0005-4d6e-9c11-signbridge05-sys": {
+        "id": "6a1f0c2e-0005-4d6e-9c11-signbridge05-sys",
+        "message": {
+          "id": "6a1f0c2e-0005-4d6e-9c11-signbridge05-sys",
+          "author": {
+            "role": "system"
+          },
+          "create_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              ""
+            ]
+          },
+          "metadata": {
+            "is_visually_hidden_from_conversation": true
+          }
+        },
+        "parent": "6a1f0c2e-0005-4d6e-9c11-signbridge05-root",
+        "children": [
+          "6a1f0c2e-0005-4d6e-9c11-signbridge05-m1"
+        ]
+      },
+      "6a1f0c2e-0005-4d6e-9c11-signbridge05-m1": {
+        "id": "6a1f0c2e-0005-4d6e-9c11-signbridge05-m1",
+        "message": {
+          "id": "6a1f0c2e-0005-4d6e-9c11-signbridge05-m1",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1776268800,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Requisito para o SignBridge: o modo offline tem de reconhecer pelo menos 40 gestos LGP, incluindo o alfabeto completo."
+            ]
+          },
+          "status": "finished_successfully",
+          "metadata": {}
+        },
+        "parent": "6a1f0c2e-0005-4d6e-9c11-signbridge05-sys",
+        "children": [
+          "6a1f0c2e-0005-4d6e-9c11-signbridge05-m2"
+        ]
+      },
+      "6a1f0c2e-0005-4d6e-9c11-signbridge05-m2": {
+        "id": "6a1f0c2e-0005-4d6e-9c11-signbridge05-m2",
+        "message": {
+          "id": "6a1f0c2e-0005-4d6e-9c11-signbridge05-m2",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1776268920,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Para isso o modelo TFLite tem de ir dentro do APK em app/src/main/assets/models e os rótulos em gestures.json."
+            ]
+          },
+          "status": "finished_successfully",
+          "metadata": {}
+        },
+        "parent": "6a1f0c2e-0005-4d6e-9c11-signbridge05-m1",
+        "children": [
+          "6a1f0c2e-0005-4d6e-9c11-signbridge05-m3"
+        ]
+      },
+      "6a1f0c2e-0005-4d6e-9c11-signbridge05-m3": {
+        "id": "6a1f0c2e-0005-4d6e-9c11-signbridge05-m3",
+        "message": {
+          "id": "6a1f0c2e-0005-4d6e-9c11-signbridge05-m3",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1776269100,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Decidimos usar TensorFlow Lite para o modelo de reconhecimento de gestos."
+            ]
+          },
+          "status": "finished_successfully",
+          "metadata": {}
+        },
+        "parent": "6a1f0c2e-0005-4d6e-9c11-signbridge05-m2",
+        "children": []
+      }
+    },
+    "moderation_results": [],
+    "current_node": "6a1f0c2e-0005-4d6e-9c11-signbridge05-m3",
+    "conversation_id": "6a1f0c2e-0005-4d6e-9c11-signbridge05",
+    "id": "6a1f0c2e-0005-4d6e-9c11-signbridge05"
+  },
+  {
+    "title": "SignBridge — testes em modo avião",
+    "create_time": 1784545200,
+    "update_time": 1784545800,
+    "mapping": {
+      "6a1f0c2e-0006-4d6e-9c11-signbridge06-root": {
+        "id": "6a1f0c2e-0006-4d6e-9c11-signbridge06-root",
+        "message": null,
+        "parent": null,
+        "children": [
+          "6a1f0c2e-0006-4d6e-9c11-signbridge06-sys"
+        ]
+      },
+      "6a1f0c2e-0006-4d6e-9c11-signbridge06-sys": {
+        "id": "6a1f0c2e-0006-4d6e-9c11-signbridge06-sys",
+        "message": {
+          "id": "6a1f0c2e-0006-4d6e-9c11-signbridge06-sys",
+          "author": {
+            "role": "system"
+          },
+          "create_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              ""
+            ]
+          },
+          "metadata": {
+            "is_visually_hidden_from_conversation": true
+          }
+        },
+        "parent": "6a1f0c2e-0006-4d6e-9c11-signbridge06-root",
+        "children": [
+          "6a1f0c2e-0006-4d6e-9c11-signbridge06-m1"
+        ]
+      },
+      "6a1f0c2e-0006-4d6e-9c11-signbridge06-m1": {
+        "id": "6a1f0c2e-0006-4d6e-9c11-signbridge06-m1",
+        "message": {
+          "id": "6a1f0c2e-0006-4d6e-9c11-signbridge06-m1",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1784545200,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Testei a build 0.4.2 em modo avião: funcionam offline OLÁ, OBRIGADO, SIM, NÃO e as letras A a J do alfabeto. Os restantes gestos falham sem rede."
+            ]
+          },
+          "status": "finished_successfully",
+          "metadata": {}
+        },
+        "parent": "6a1f0c2e-0006-4d6e-9c11-signbridge06-sys",
+        "children": [
+          "6a1f0c2e-0006-4d6e-9c11-signbridge06-m2"
+        ]
+      },
+      "6a1f0c2e-0006-4d6e-9c11-signbridge06-m2": {
+        "id": "6a1f0c2e-0006-4d6e-9c11-signbridge06-m2",
+        "message": {
+          "id": "6a1f0c2e-0006-4d6e-9c11-signbridge06-m2",
+          "author": {
+            "role": "assistant",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1784545320,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Isso sugere que só parte dos rótulos está no APK; o resto pode estar a ser descarregado. Vale a pena confirmar o conteúdo de assets/gestures.json."
+            ]
+          },
+          "status": "finished_successfully",
+          "metadata": {}
+        },
+        "parent": "6a1f0c2e-0006-4d6e-9c11-signbridge06-m1",
+        "children": [
+          "6a1f0c2e-0006-4d6e-9c11-signbridge06-m3"
+        ]
+      },
+      "6a1f0c2e-0006-4d6e-9c11-signbridge06-m3": {
+        "id": "6a1f0c2e-0006-4d6e-9c11-signbridge06-m3",
+        "message": {
+          "id": "6a1f0c2e-0006-4d6e-9c11-signbridge06-m3",
+          "author": {
+            "role": "user",
+            "name": null,
+            "metadata": {}
+          },
+          "create_time": 1784545800,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": [
+              "Vamos usar MediaPipe Tasks para o reconhecimento de gestos a partir da 0.5."
+            ]
+          },
+          "status": "finished_successfully",
+          "metadata": {}
+        },
+        "parent": "6a1f0c2e-0006-4d6e-9c11-signbridge06-m2",
+        "children": []
+      }
+    },
+    "moderation_results": [],
+    "current_node": "6a1f0c2e-0006-4d6e-9c11-signbridge06-m3",
+    "conversation_id": "6a1f0c2e-0006-4d6e-9c11-signbridge06",
+    "id": "6a1f0c2e-0006-4d6e-9c11-signbridge06"
+  }
+]
