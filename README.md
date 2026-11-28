@@ -12,6 +12,35 @@
   <img src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey" alt="Platforms">
 </p>
 
+## At a glance
+
+| Without ThreadRelay | With ThreadRelay |
+|---|---|
+| Manually locate and copy previous decisions | Search selected project conversations |
+| Manually preserve source links and dates | Retrieve excerpts with source metadata |
+| Manually filter unrelated projects | Repository-bound retrieval |
+
+```mermaid
+flowchart LR
+ A[Selected conversations] --> B[Local SQLite index]
+ B --> C[Project-scoped MCP]
+ C --> D[Claude Code]
+ D -. Optional authorized consultation .-> E[Codex]
+```
+
+## Example impact
+
+**Illustrative workflow model — not a measured benchmark.** For five independent questions, assume manual retrieval takes one lookup and one copy per question, while the plugin returns sufficient evidence in one query per question.
+
+```text
+Retrieval interactions (lower is better)
+Manual workflow   ██████████  10
+ThreadRelay       █████        5
+```
+
+The modeled reduction is 50% in retrieval interactions, excluding setup, verification and optional Codex calls. It does not establish time savings or retrieval accuracy. Multiple searches may be needed. The fictional demo below provides a reproducible starting point for evaluation.
+
+
 ## Quick start
 
 Inside Claude Code (Node.js 22.13 or later must be installed):
