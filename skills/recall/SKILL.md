@@ -36,7 +36,7 @@ Do not search for things the repository already answers.
 
 Cite every recovered decision like this:
 
-> "We decided to postpone inductive charging to v2." — user, 2026-06-02, *Pisco — v1 BOM review* (`threadrelay:chatgpt:…#…`, plus the link if there is one)
+> "We decided to postpone the LoRa radio to v2." — user, 2026-06-02, *Orchard — v1 BOM review* (`threadrelay:chatgpt:…#…`, plus the link if there is one)
 
 ## Safety
 

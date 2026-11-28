@@ -901,7 +901,7 @@ import { fileURLToPath } from "node:url";
 import path4 from "node:path";
 var NAME_RE = /^[a-z0-9][a-z0-9._-]{0,63}$/;
 function createProject(db, name) {
-  if (!NAME_RE.test(name)) throw new Error("Invalid project name: use lowercase letters, digits, '.', '_' or '-' (e.g. pisco).");
+  if (!NAME_RE.test(name)) throw new Error("Invalid project name: use lowercase letters, digits, '.', '_' or '-' (e.g. orchard).");
   if (getProject(db, name)) throw new Error(`Project "${name}" already exists.`);
   db.prepare("INSERT INTO projects(name, created_at) VALUES (?, ?)").run(name, nowIso());
   return getProject(db, name);
@@ -1152,7 +1152,7 @@ function searchProject(db, projectId, query, limit = 5, kinds) {
 }
 
 // src/version.ts
-var VERSION = "0.2.0";
+var VERSION = "0.2.1";
 
 // src/cli.ts
 var HELP = `ThreadRelay ${VERSION} \u2014 local, per-project memory of past ChatGPT conversations.

@@ -14,7 +14,7 @@ export interface Project {
 const NAME_RE = /^[a-z0-9][a-z0-9._-]{0,63}$/;
 
 export function createProject(db: DB, name: string): Project {
-  if (!NAME_RE.test(name)) throw new Error("Invalid project name: use lowercase letters, digits, '.', '_' or '-' (e.g. pisco).");
+  if (!NAME_RE.test(name)) throw new Error("Invalid project name: use lowercase letters, digits, '.', '_' or '-' (e.g. orchard).");
   if (getProject(db, name)) throw new Error(`Project "${name}" already exists.`);
   db.prepare("INSERT INTO projects(name, created_at) VALUES (?, ?)").run(name, nowIso());
   return getProject(db, name)!;

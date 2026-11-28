@@ -19,29 +19,29 @@ test("parses the official ZIP and the bare conversations.json identically", () =
   assert.deepEqual(a.conversations.map((c) => c.externalId), b.conversations.map((c) => c.externalId));
   const bom = a.conversations.find((c) => c.title.includes("BOM"))!;
   assert.match(bom.branchNote ?? "", /branch point/);
-  assert.equal(bom.url, "https://chatgpt.com/c/6a1f0c2e-0002-4d6e-9c11-pisco0000002");
+  assert.equal(bom.url, "https://chatgpt.com/c/6a1f0c2e-0002-4d6e-9c11-orchard00002");
 });
 
 test("indexes only the active branch of an edited conversation", () => {
   const bom = parseExportFile(ZIP).conversations.find((c) => c.title.includes("BOM"))!;
   const texts = bom.messages.map((m) => m.text).join("\n");
-  assert.match(texts, /We decided to postpone inductive charging/);
-  assert.doesNotMatch(texts, /keep inductive charging/);
+  assert.match(texts, /We decided to postpone the LoRa radio/);
+  assert.doesNotMatch(texts, /keep the LoRa radio/);
   assert.ok(!bom.messages.some((m) => m.role === "system"));
 });
 
 test("re-importing the same conversations yields one copy of each message", () => {
   const db = openDb(":memory:");
-  createProject(db, "pisco");
+  createProject(db, "orchard");
   const parsed = parseExportFile(ZIP);
-  const sel = parsed.conversations.filter((c) => c.title.startsWith("Pisco"));
-  const r1 = importConversations(db, "pisco", "demo-export.zip", sel, { notSelected: 3, parseErrors: 0 });
+  const sel = parsed.conversations.filter((c) => c.title.startsWith("Orchard"));
+  const r1 = importConversations(db, "orchard", "demo-export.zip", sel, { notSelected: 3, parseErrors: 0 });
   const count = () => (db.prepare("SELECT COUNT(*) n FROM messages").get() as any).n;
   const ftsCount = () => (db.prepare("SELECT COUNT(*) n FROM messages_fts").get() as any).n;
   const n1 = count();
   assert.equal(r1.newSources, 3);
   assert.equal(n1, 11);
-  const r2 = importConversations(db, "pisco", "conversations.json", parseExportFile(JSON_FILE).conversations.filter((c) => c.title.startsWith("Pisco")), {
+  const r2 = importConversations(db, "orchard", "conversations.json", parseExportFile(JSON_FILE).conversations.filter((c) => c.title.startsWith("Orchard")), {
     notSelected: 3,
     parseErrors: 0,
   });
@@ -64,8 +64,8 @@ test("conversations without stable ids get content-derived keys and still dedupe
     })
   );
   const db = openDb(":memory:");
-  createProject(db, "pisco");
-  for (let i = 0; i < 2; i++) importConversations(db, "pisco", "notes.json", parseExportFile(f).conversations, { notSelected: 0, parseErrors: 0 });
+  createProject(db, "orchard");
+  for (let i = 0; i < 2; i++) importConversations(db, "orchard", "notes.json", parseExportFile(f).conversations, { notSelected: 0, parseErrors: 0 });
   assert.equal((db.prepare("SELECT COUNT(*) n FROM messages").get() as any).n, 1);
   assert.equal((db.prepare("SELECT id_is_derived d FROM sources").get() as any).d, 1);
 });
@@ -87,10 +87,10 @@ test("invalid exports are reported without touching the index", () => {
 
 test("a failing import rolls back completely", () => {
   const db = openDb(":memory:");
-  createProject(db, "pisco");
+  createProject(db, "orchard");
   const conv = parseExportFile(ZIP).conversations[0];
   const poisoned = { ...conv, messages: [...conv.messages, { ...conv.messages[0], externalId: "x", text: null as unknown as string }] };
-  assert.throws(() => importConversations(db, "pisco", "f", [conv, poisoned], { notSelected: 0, parseErrors: 0 }));
+  assert.throws(() => importConversations(db, "orchard", "f", [conv, poisoned], { notSelected: 0, parseErrors: 0 }));
   assert.equal((db.prepare("SELECT COUNT(*) n FROM messages").get() as any).n, 0);
   assert.equal((db.prepare("SELECT status FROM imports").get() as any).status, "failed");
 });
@@ -104,13 +104,13 @@ test("selection parsing", () => {
 
 test("delete by conversation and by project", () => {
   const db = openDb(":memory:");
-  createProject(db, "pisco");
-  importConversations(db, "pisco", "f", parseExportFile(ZIP).conversations.slice(0, 2), { notSelected: 0, parseErrors: 0 });
+  createProject(db, "orchard");
+  importConversations(db, "orchard", "f", parseExportFile(ZIP).conversations.slice(0, 2), { notSelected: 0, parseErrors: 0 });
   const p = (db.prepare("SELECT id FROM projects").get() as any).id;
   const [first] = listSources(db, p);
-  assert.ok(deleteSource(db, "pisco", first.id));
+  assert.ok(deleteSource(db, "orchard", first.id));
   assert.equal(listSources(db, p).length, 1);
-  deleteProject(db, "pisco");
+  deleteProject(db, "orchard");
   assert.equal((db.prepare("SELECT COUNT(*) n FROM messages_fts").get() as any).n, 0);
   assert.equal((db.prepare("SELECT COUNT(*) n FROM sources").get() as any).n, 0);
   db.exec("INSERT INTO messages_fts(messages_fts) VALUES ('integrity-check')");
@@ -118,14 +118,14 @@ test("delete by conversation and by project", () => {
 
 test("search ranks the explicit decision first", () => {
   const db = openDb(":memory:");
-  createProject(db, "pisco");
-  importConversations(db, "pisco", "f", parseExportFile(ZIP).conversations.slice(0, 3), { notSelected: 0, parseErrors: 0 });
+  createProject(db, "orchard");
+  importConversations(db, "orchard", "f", parseExportFile(ZIP).conversations.slice(0, 3), { notSelected: 0, parseErrors: 0 });
   const p = (db.prepare("SELECT id FROM projects").get() as any).id;
-  const r = searchProject(db, p, "Do we still have inductive charging?");
+  const r = searchProject(db, p, "Do we still have the LoRa radio?");
   assert.equal(r[0].kind, "user_decision");
-  assert.match(r[0].excerpt, /postpone inductive charging/);
+  assert.match(r[0].excerpt, /postpone the LoRa radio/);
   assert.equal(r[0].message_date, "2026-06-02T14:10:00.000Z");
-  const older = r.find((x) => x.conversation_title.includes("power architecture"));
+  const older = r.find((x) => x.conversation_title.includes("radio architecture"));
   assert.ok(older, "older proposal is still returned as context");
   assert.equal(searchProject(db, p, "airplane").length, 0);
 });
@@ -152,7 +152,7 @@ test("Portuguese conversations are supported and accents are ignored", () => {
     JSON.stringify({
       format: "threadrelay-conversations",
       conversations: [
-        { id: "pt-1", title: "Energia", messages: [{ role: "user", text: "Decidimos adiar o carregamento indutivo para a versão 2.", created_at: "2026-02-01T00:00:00Z" }] },
+        { id: "pt-1", title: "Energia", messages: [{ role: "user", text: "Decidimos adiar o rádio LoRa para a versão 2.", created_at: "2026-02-01T00:00:00Z" }] },
       ],
     })
   );
@@ -160,7 +160,7 @@ test("Portuguese conversations are supported and accents are ignored", () => {
   createProject(db, "pt");
   importConversations(db, "pt", "pt.json", parseExportFile(f).conversations, { notSelected: 0, parseErrors: 0 });
   const p = (db.prepare("SELECT id FROM projects").get() as any).id;
-  const r = searchProject(db, p, "Ainda temos carregamento indutívo? versao");
+  const r = searchProject(db, p, "Ainda temos o radio LoRa? versão");
   assert.equal(r.length, 1);
   assert.equal(r[0].kind, "user_decision");
 });

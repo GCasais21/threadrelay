@@ -28,18 +28,18 @@ Then open your project's repository in Claude Code and run:
 /threadrelay:setup C:\Users\you\Downloads\chatgpt-export.zip
 ```
 
-Claude creates the project, links the repository, shows the conversations in your export and imports **only the ones you pick**. After that, ask normally (*"do we still use the inductive charger?"*) or run `/threadrelay:recall <topic>`.
+Claude creates the project, links the repository, shows the conversations in your export and imports **only the ones you pick**. After that, ask normally (*"do we still ship the LoRa radio?"*) or run `/threadrelay:recall <topic>`.
 
 You plan in ChatGPT and build in Claude Code. ThreadRelay lets Claude search **the conversations you chose to import for a project**. Every answer comes with the conversation title, the date, the author role and a link back to the source. When a question needs a second technical opinion, Claude can also ask Codex through the official OpenAI plugin, if you allow it for that project.
 
 ```
-You: "Do we still have inductive charging?"
-Claude → search_project_history("inductive charging")
-  • 2026-06-02 [user] Pisco — v1 BOM review    explicit user decision
-    "We decided to postpone inductive charging to v2. v1 ships with USB-C only…"
+You: "Do we still have the LoRa radio?"
+Claude → search_project_history("LoRa radio")
+  • 2026-06-02 [user] Orchard — v1 BOM review    explicit user decision
+    "We decided to postpone the LoRa radio to v2. v1 ships with Wi-Fi only…"
     https://chatgpt.com/c/…
-  • 2026-03-10 [assistant] Pisco — power architecture    past suggestion, not a decision
-Claude: "No, it was postponed to v2 on 2026-06-02 (source above). But firmware/power.c:9 still calls bq51013b_init()…"
+  • 2026-03-10 [assistant] Orchard — radio architecture    past suggestion, not a decision
+Claude: "No, it was postponed to v2 on 2026-06-02 (source above). But firmware/radio.c:8 still calls sx1276_init()…"
 ```
 
 ## How it works
@@ -105,21 +105,21 @@ The easiest way is `/threadrelay:setup` inside Claude Code, in the project's rep
 
 ```powershell
 # 1. Create a project and link its repository root
-threadrelay project create pisco --root C:\dev\pisco
+threadrelay project create orchard --root C:\dev\orchard
 
 # 2. Preview an export: nothing is stored yet
 threadrelay preview C:\Downloads\chatgpt-export.zip
 
 # 3. Import only the conversations you select (numbers from the preview)
-threadrelay import C:\Downloads\chatgpt-export.zip --project pisco --select 2,5-7
-#    or: --match "Pisco"   or: --all   or: no flag for an interactive prompt   (--dry-run to check first)
+threadrelay import C:\Downloads\chatgpt-export.zip --project orchard --select 2,5-7
+#    or: --match "Orchard"   or: --all   or: no flag for an interactive prompt   (--dry-run to check first)
 
 # 4. A second project gets its own selection
-threadrelay project create signbridge --root C:\dev\signbridge
-threadrelay import C:\Downloads\chatgpt-export.zip --project signbridge --match SignBridge
+threadrelay project create wayfinder --root C:\dev\wayfinder
+threadrelay import C:\Downloads\chatgpt-export.zip --project wayfinder --match Wayfinder
 ```
 
-Then open (or restart) Claude Code in `C:\dev\pisco` and ask a test question, for example *"Use ThreadRelay: what did we decide about charging?"*, or run `/threadrelay:recall charging`.
+Then open (or restart) Claude Code in `C:\dev\orchard` and ask a test question, for example *"Use ThreadRelay: what did we decide about the radio?"*, or run `/threadrelay:recall radio`.
 
 ThreadRelay accepts:
 - the official export **ZIP** (it reads `conversations.json`, including split `conversations-NNN.json` files);
@@ -131,14 +131,14 @@ ThreadRelay accepts:
 | Task | Command |
 |---|---|
 | List projects | `threadrelay project list` |
-| See what a project authorises (sources, linked folders, Codex) | `threadrelay project show pisco` |
-| List imported conversations | `threadrelay sources pisco` |
+| See what a project authorises (sources, linked folders, Codex) | `threadrelay project show orchard` |
+| List imported conversations | `threadrelay sources orchard` |
 | Update after a new export | run the same `import` again: unchanged messages are kept, new ones added, edited ones updated |
-| Delete one conversation | `threadrelay remove-source pisco <source-id>` |
-| Delete a project and all its data | `threadrelay project delete pisco --yes` |
-| Unlink a folder | `threadrelay project unlink C:\dev\pisco` |
-| Check which project a folder binds to | `threadrelay where --dir C:\dev\pisco` |
-| Search from the terminal | `threadrelay search pisco inductive charging` |
+| Delete one conversation | `threadrelay remove-source orchard <source-id>` |
+| Delete a project and all its data | `threadrelay project delete orchard --yes` |
+| Unlink a folder | `threadrelay project unlink C:\dev\orchard` |
+| Check which project a folder binds to | `threadrelay where --dir C:\dev\orchard` |
+| Search from the terminal | `threadrelay search orchard LoRa radio` |
 
 ### Import guarantees
 
@@ -159,12 +159,12 @@ If no project matches, or the directories match two different projects, the serv
 Here is an explicit profile, useful when a repository can't be linked by path (PowerShell):
 
 ```powershell
-claude mcp add threadrelay-pisco --scope local -e THREADRELAY_PROJECT=pisco -- node --disable-warning=ExperimentalWarning $HOME\threadrelay\dist\mcp-server.mjs
+claude mcp add threadrelay-orchard --scope local -e THREADRELAY_PROJECT=orchard -- node --disable-warning=ExperimentalWarning $HOME\threadrelay\dist\mcp-server.mjs
 ```
 
 ## Reproducible demo (fictional data)
 
-The repository ships fictional data: `examples/demo-export.zip`, an export in the ChatGPT format with six conversations (Pisco, SignBridge, and one unrelated recipe chat that gets left out by selection), and two tiny fictional repositories in `examples/repos/`.
+The repository ships fictional data: `examples/demo-export.zip`, an export in the ChatGPT format with six conversations (two fictional projects, Orchard and Wayfinder, plus one unrelated recipe chat that gets left out by selection), and two tiny fictional repositories in `examples/repos/`.
 
 ```powershell
 cd $HOME\threadrelay
@@ -174,17 +174,17 @@ npm run demo
 
 The demo uses a throwaway data folder (`.demo-home\`, git-ignored). It creates both projects, imports by selection, re-imports to show nothing gets duplicated, then drives the real MCP server over stdio and shows:
 
-- the Pisco session recovering "We decided to postpone inductive charging to v2" with its date, excerpt and link, with the older March proposal labelled as a suggestion. `examples/repos/pisco/firmware/power.c` still calls `bq51013b_init()`, so Claude has a real mismatch to point out;
-- the Pisco session being refused when it asks for `signbridge` by name, and getting zero results for a SignBridge-only term;
-- SignBridge separating the requirement (≥ 40 offline gestures), the airplane-mode test claim (build 0.4.2), and two conflicting decisions (TensorFlow Lite vs MediaPipe), flagged instead of silently resolved.
+- the Orchard session recovering "We decided to postpone the LoRa radio to v2" with its date, excerpt and link, with the older March proposal labelled as a suggestion. `examples/repos/orchard/firmware/radio.c` still calls `sx1276_init()`, so Claude has a real mismatch to point out;
+- the Orchard session being refused when it asks for `wayfinder` by name, and getting zero results for a Wayfinder-only term;
+- Wayfinder separating the requirement (≥ 40 offline trail regions), the airplane-mode test claim (build 0.4.2), and two conflicting decisions (MapLibre vs the Mapbox SDK), flagged instead of silently resolved.
 
 To try it inside Claude Code with the demo data:
 
 ```powershell
 $env:THREADRELAY_HOME = "$HOME\threadrelay\.demo-home"
-cd $HOME\threadrelay\examples\repos\pisco
+cd $HOME\threadrelay\examples\repos\orchard
 claude --plugin-dir $HOME\threadrelay
-# then ask: "Do we still have inductive charging in Pisco? Check the firmware."
+# then ask: "Do we still have the LoRa radio in Orchard? Check the firmware."
 ```
 
 ## Optional: second opinion from Codex
@@ -203,14 +203,14 @@ ThreadRelay works fully without Codex. To add Codex:
 2. Allow Codex consultation **for one project at a time** (it is off by default):
 
    ```powershell
-   threadrelay project codex pisco on
+   threadrelay project codex orchard on
    ```
 
-3. Ask something that needs technical reasoning, for example: *"Continue the Pisco firmware. If the code depends on components we dropped, recover the last decision, check the repo, and ask Codex for a suggested change."*
+3. Ask something that needs technical reasoning, for example: *"Continue the Orchard firmware. If the code depends on components we dropped, recover the last decision, check the repo, and ask Codex for a suggested change."*
 
 `get_project_context` then reports `codex_consultation: "allowed"`. The skill tells Claude to delegate through the Codex plugin (the `codex:codex-rescue` subagent, or you can type `/codex:rescue …` yourself) with a self-contained brief containing **only** the question, the few excerpts it selected (with references) and the relevant code. The answer is labelled **"Codex proposal"**, and Claude still checks it and owns the implementation. ThreadRelay does not ship its own OpenAI client.
 
-Turn it off at any time with `threadrelay project codex pisco off`.
+Turn it off at any time with `threadrelay project codex orchard off`.
 
 ## Privacy and control
 
