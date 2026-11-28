@@ -4,6 +4,17 @@ All notable changes to ThreadRelay are documented here. The format follows [Keep
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-28
+
+### Added
+- The release workflow can be started from the Actions tab; it creates the tag itself.
+
+### Changed
+- The whole plugin is now in English: CLI output and errors, skills, demo data and documentation. Portuguese conversations are still fully supported for import and search.
+- Skills renamed: `/threadrelay:retomar` → `/threadrelay:recall`, `/threadrelay:configurar` → `/threadrelay:setup`.
+- Search excerpts mark matches with `**…**` instead of «…».
+- The repository moved to `traceforge-lab/threadrelay`. Reinstall with `/plugin marketplace add traceforge-lab/threadrelay`.
+
 ## [0.1.0] - 2026-11-28
 
 ### Added
@@ -15,5 +26,6 @@ All notable changes to ThreadRelay are documented here. The format follows [Keep
 - Evidence labels (user decision, requirement, statement, assistant suggestion, test claim), conflict notes and missing-evidence notes.
 - Fictional demo data, reproducible `npm run demo`, unit and MCP integration tests, CI on Windows, macOS and Linux.
 
-[Unreleased]: https://github.com/GCasais21/threadrelay/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/GCasais21/threadrelay/releases/tag/v0.1.0
+[Unreleased]: https://github.com/traceforge-lab/threadrelay/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/traceforge-lab/threadrelay/releases/tag/v0.2.0
+[0.1.0]: https://github.com/traceforge-lab/threadrelay/tree/d29dc9d379067b1f9d6b6dbf684884b68b013795

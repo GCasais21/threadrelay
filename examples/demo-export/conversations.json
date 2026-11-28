@@ -1,6 +1,6 @@
 [
   {
-    "title": "Pisco — arquitetura de energia",
+    "title": "Pisco — power architecture",
     "create_time": 1773136800,
     "update_time": 1773137160,
     "mapping": {
@@ -49,7 +49,7 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "Para o Pisco (estação meteorológica portátil), que opções de carregamento faz sentido considerar?"
+              "For Pisco (the portable weather station), which charging options are worth considering?"
             ]
           },
           "status": "finished_successfully",
@@ -74,7 +74,7 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "Sugiro duas vias: USB-C com um carregador linear MCP73831, e carregamento indutivo Qi com um recetor BQ51013B ligado à mesma bateria LiPo de 1200 mAh. O módulo indutivo facilita a vedação IP65 porque elimina a porta exposta."
+              "I suggest two routes: USB-C with an MCP73831 linear charger, and Qi inductive charging with a BQ51013B receiver feeding the same 1200 mAh LiPo battery. The inductive module makes IP65 sealing easier because there is no exposed port."
             ]
           },
           "status": "finished_successfully",
@@ -99,7 +99,7 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "Gosto da ideia do indutivo por causa da vedação. Vamos considerar o módulo indutivo no primeiro protótipo."
+              "I like the inductive idea because of the sealing. Let's consider the inductive module for the first prototype."
             ]
           },
           "status": "finished_successfully",
@@ -124,7 +124,7 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "Nesse caso o firmware deve ler o pino CHG do BQ51013B no GPIO 14 para mostrar o estado de carga."
+              "In that case the firmware should read the BQ51013B CHG pin on GPIO 14 to show the charging state."
             ]
           },
           "status": "finished_successfully",
@@ -140,7 +140,7 @@
     "id": "6a1f0c2e-0001-4d6e-9c11-pisco0000001"
   },
   {
-    "title": "Pisco — revisão da BOM v1",
+    "title": "Pisco — v1 BOM review",
     "create_time": 1780408800,
     "update_time": 1780409460,
     "mapping": {
@@ -189,7 +189,7 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "Estamos a fechar a BOM da v1 do Pisco. O custo está acima do previsto."
+              "We are closing the Pisco v1 BOM. The cost is above budget."
             ]
           },
           "status": "finished_successfully",
@@ -214,7 +214,7 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "Os itens mais caros são o recetor Qi BQ51013B com a bobina, e o sensor de partículas."
+              "The most expensive items are the BQ51013B Qi receiver with its coil, and the particulate sensor."
             ]
           },
           "status": "finished_successfully",
@@ -240,7 +240,7 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "Decidimos manter o carregamento indutivo na v1, cortamos o sensor de partículas."
+              "We decided to keep inductive charging in v1 and cut the particulate sensor instead."
             ]
           },
           "status": "finished_successfully",
@@ -265,7 +265,7 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "Ok, mantemos o BQ51013B e retiramos o sensor de partículas."
+              "OK, we keep the BQ51013B and remove the particulate sensor."
             ]
           },
           "status": "finished_successfully",
@@ -288,7 +288,7 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "Decidimos adiar o carregamento indutivo para a v2. Na v1 fica só USB-C com o MCP73831. O GPIO 14 fica livre para o botão de reset."
+              "We decided to postpone inductive charging to v2. v1 ships with USB-C only, using the MCP73831. GPIO 14 is freed for the reset button."
             ]
           },
           "status": "finished_successfully",
@@ -313,7 +313,7 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "Entendido. Vou considerar a v1 sem BQ51013B; a vedação da porta USB-C passa a precisar de uma tampa de silicone."
+              "Understood. I will treat v1 as having no BQ51013B; sealing the USB-C port now needs a silicone cap."
             ]
           },
           "status": "finished_successfully",
@@ -329,7 +329,7 @@
     "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002"
   },
   {
-    "title": "Pisco — firmware dos sensores",
+    "title": "Pisco — sensor firmware",
     "create_time": 1782896400,
     "update_time": 1782896580,
     "mapping": {
@@ -378,7 +378,7 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "Qual o intervalo de amostragem para o BME280 no Pisco?"
+              "What sampling interval should Pisco use for the BME280?"
             ]
           },
           "status": "finished_successfully",
@@ -403,7 +403,7 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "Uma leitura a cada 60 s em modo forced mantém o consumo abaixo de 10 µA em média. Testei mentalmente o cálculo, mas convém medir com o PPK2."
+              "One reading every 60 s in forced mode keeps the average current below 10 µA. I checked the maths, but you should measure it with the PPK2."
             ]
           },
           "status": "finished_successfully",
@@ -428,7 +428,7 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "Fica decidido: amostragem de 60 s em modo forced."
+              "Decision: sample every 60 s in forced mode."
             ]
           },
           "status": "finished_successfully",
@@ -444,7 +444,7 @@
     "id": "6a1f0c2e-0003-4d6e-9c11-pisco0000003"
   },
   {
-    "title": "Receita de bacalhau à Brás",
+    "title": "Weeknight pasta recipe",
     "create_time": 1778007600,
     "update_time": 1778007660,
     "mapping": {
@@ -493,7 +493,7 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "Como faço bacalhau à Brás para quatro pessoas?"
+              "How do I make a quick tomato pasta for four people?"
             ]
           },
           "status": "finished_successfully",
@@ -518,7 +518,7 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "Desfie 400 g de bacalhau demolhado, frite batata palha e envolva com 6 ovos batidos…"
+              "Cook 400 g of spaghetti, fry two garlic cloves in olive oil, add a tin of chopped tomatoes…"
             ]
           },
           "status": "finished_successfully",
@@ -534,7 +534,7 @@
     "id": "6a1f0c2e-0004-4d6e-9c11-personal00004"
   },
   {
-    "title": "SignBridge — requisitos offline LGP",
+    "title": "SignBridge — offline LGP requirements",
     "create_time": 1776268800,
     "update_time": 1776269100,
     "mapping": {
@@ -583,7 +583,7 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "Requisito para o SignBridge: o modo offline tem de reconhecer pelo menos 40 gestos LGP, incluindo o alfabeto completo."
+              "Requirement for SignBridge: offline mode must recognise at least 40 LGP (Portuguese Sign Language) gestures, including the full alphabet."
             ]
           },
           "status": "finished_successfully",
@@ -608,7 +608,7 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "Para isso o modelo TFLite tem de ir dentro do APK em app/src/main/assets/models e os rótulos em gestures.json."
+              "For that, the TFLite model has to ship inside the APK under app/src/main/assets/models, with the labels in gestures.json."
             ]
           },
           "status": "finished_successfully",
@@ -633,7 +633,7 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "Decidimos usar TensorFlow Lite para o modelo de reconhecimento de gestos."
+              "We decided to use TensorFlow Lite for the gesture recognition model."
             ]
           },
           "status": "finished_successfully",
@@ -649,7 +649,7 @@
     "id": "6a1f0c2e-0005-4d6e-9c11-signbridge05"
   },
   {
-    "title": "SignBridge — testes em modo avião",
+    "title": "SignBridge — airplane-mode tests",
     "create_time": 1784545200,
     "update_time": 1784545800,
     "mapping": {
@@ -698,7 +698,7 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "Testei a build 0.4.2 em modo avião: funcionam offline OLÁ, OBRIGADO, SIM, NÃO e as letras A a J do alfabeto. Os restantes gestos falham sem rede."
+              "I tested build 0.4.2 in airplane mode: HELLO, THANK YOU, YES, NO and the letters A to J work offline. The other gestures fail without a network."
             ]
           },
           "status": "finished_successfully",
@@ -723,7 +723,7 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "Isso sugere que só parte dos rótulos está no APK; o resto pode estar a ser descarregado. Vale a pena confirmar o conteúdo de assets/gestures.json."
+              "That suggests only some labels are bundled in the APK and the rest are downloaded. It is worth checking what assets/gestures.json contains."
             ]
           },
           "status": "finished_successfully",
@@ -748,7 +748,7 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "Vamos usar MediaPipe Tasks para o reconhecimento de gestos a partir da 0.5."
+              "We'll use MediaPipe Tasks for gesture recognition from 0.5 onwards."
             ]
           },
           "status": "finished_successfully",

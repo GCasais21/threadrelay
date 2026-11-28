@@ -1,3 +1,3 @@
 # SignBridge (fictional demo repository)
 
-Android app that recognises LGP (Língua Gestual Portuguesa) gestures. All content is fictional.
+Android app that recognises LGP (Portuguese Sign Language) gestures. All content is fictional.

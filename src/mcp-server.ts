@@ -75,7 +75,7 @@ export function createServer(db: DB, env: NodeJS.ProcessEnv = process.env, cwd =
     {
       description:
         "Get the ThreadRelay project bound to this repository: available sources, last import date, whether Codex consultation is allowed, and the most relevant explicit user decisions (optionally for a topic). Call this first when a task may depend on earlier decisions.",
-      inputSchema: { project: projectArg, topic: z.string().max(300).optional().describe("Optional topic, e.g. 'carregamento indutivo'.") },
+      inputSchema: { project: projectArg, topic: z.string().max(300).optional().describe("Optional topic, e.g. 'inductive charging'.") },
     },
     async ({ project, topic }) => {
       const s = await scoped(project);

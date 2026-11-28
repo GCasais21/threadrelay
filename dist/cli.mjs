@@ -723,11 +723,11 @@ function parseExportFile(file) {
     try {
       entries = unzipSync(new Uint8Array(buf), { filter: (f) => CONVERSATION_FILE.test(f.name) });
     } catch (e) {
-      throw new Error(`N\xE3o foi poss\xEDvel ler o ZIP (${e.message}). O ficheiro est\xE1 completo?`);
+      throw new Error(`Could not read the ZIP (${e.message}). Is the file complete?`);
     }
     const names = Object.keys(entries).sort();
     if (names.length === 0) {
-      throw new Error("O ZIP n\xE3o cont\xE9m conversations.json. Use a exporta\xE7\xE3o oficial do ChatGPT (Settings \u2192 Data controls \u2192 Export).");
+      throw new Error("The ZIP has no conversations.json. Use the official ChatGPT export (Settings \u2192 Data controls \u2192 Export data).");
     }
     for (const n of names) payloads.push(parseJson(strFromU8(entries[n]), n));
   } else {
@@ -750,13 +750,13 @@ function parseJson(text, name) {
   try {
     return JSON.parse(text.replace(/^﻿/, ""));
   } catch (e) {
-    throw new Error(`JSON inv\xE1lido em ${name}: ${e.message}`);
+    throw new Error(`Invalid JSON in ${name}: ${e.message}`);
   }
 }
 function collect(result, index, raw, fn) {
   try {
     const conv = fn(raw);
-    if (conv.messages.length === 0) throw new Error("conversa sem mensagens de texto");
+    if (conv.messages.length === 0) throw new Error("conversation has no text messages");
     result.conversations.push(conv);
   } catch (e) {
     const title = raw && typeof raw === "object" && typeof raw.title === "string" ? raw.title : null;
@@ -791,7 +791,7 @@ function chatGptText(message) {
 }
 function parseChatGptConversation(conv) {
   if (!conv || typeof conv !== "object" || typeof conv.mapping !== "object" || conv.mapping === null) {
-    throw new Error("formato n\xE3o reconhecido (falta 'mapping')");
+    throw new Error("unrecognised format (missing 'mapping')");
   }
   const mapping = conv.mapping;
   const nodeIds = Object.keys(mapping);
@@ -803,10 +803,10 @@ function parseChatGptConversation(conv) {
     leaves.sort((a, b) => (mapping[b]?.message?.create_time ?? 0) - (mapping[a]?.message?.create_time ?? 0));
     leaf = leaves[0];
     if (branching > 0) {
-      branchNote = `Sem current_node e com ${branching} ramifica\xE7\xE3o(\xF5es): \xE9 indexado o ramo mais recente. Confirme que \xE9 a sequ\xEAncia ativa.`;
+      branchNote = `No current_node and ${branching} branch point(s): the most recent branch is indexed. Check that it is the active one.`;
     }
   } else if (branching > 0) {
-    branchNote = `${branching} ramifica\xE7\xE3o(\xF5es) (edi\xE7\xF5es/regenera\xE7\xF5es): s\xF3 a sequ\xEAncia ativa \xE9 indexada.`;
+    branchNote = `${branching} branch point(s) (edits/regenerations): only the active branch is indexed.`;
   }
   const path5 = [];
   const seen = /* @__PURE__ */ new Set();
@@ -834,7 +834,7 @@ function parseChatGptConversation(conv) {
       text
     });
   }
-  const title = typeof conv.title === "string" && conv.title.trim() ? conv.title.trim() : "(sem t\xEDtulo)";
+  const title = typeof conv.title === "string" && conv.title.trim() ? conv.title.trim() : "(untitled)";
   return {
     origin: "chatgpt",
     externalId: convId ?? sha(`${title}|${createdAt}|${messages[0]?.text ?? ""}`),
@@ -851,7 +851,7 @@ function isThreadRelayJson(p) {
   return !!p && typeof p === "object" && p.format === "threadrelay-conversations" && Array.isArray(p.conversations);
 }
 function parseSimpleConversation(c) {
-  if (!c || !Array.isArray(c.messages)) throw new Error("falta 'messages'");
+  if (!c || !Array.isArray(c.messages)) throw new Error("missing 'messages'");
   const messages = [];
   for (const m of c.messages) {
     const role = m?.role === "assistant" ? "assistant" : m?.role === "user" ? "user" : null;
@@ -861,7 +861,7 @@ function parseSimpleConversation(c) {
     const id2 = typeof m.id === "string" && m.id ? m.id : null;
     messages.push({ externalId: id2 ?? sha(`${role}|${at}|${text}`), idIsDerived: !id2, role, createdAt: at, text });
   }
-  const title = typeof c.title === "string" && c.title.trim() ? c.title.trim() : "(sem t\xEDtulo)";
+  const title = typeof c.title === "string" && c.title.trim() ? c.title.trim() : "(untitled)";
   const createdAt = isoFromEpoch(c.created_at) ?? messages[0]?.createdAt ?? null;
   const id = typeof c.id === "string" && c.id ? c.id : null;
   return {
@@ -878,16 +878,16 @@ function parseSimpleConversation(c) {
 }
 function parseSelection(spec, count) {
   const s = spec.trim().toLowerCase();
-  if (s === "all" || s === "todas" || s === "*") return Array.from({ length: count }, (_, i2) => i2);
-  if (s === "" || s === "none" || s === "nenhuma") return [];
+  if (s === "all" || s === "*") return Array.from({ length: count }, (_, i2) => i2);
+  if (s === "" || s === "none") return [];
   const out = /* @__PURE__ */ new Set();
   for (const part of s.split(/[,\s]+/).filter(Boolean)) {
     const m = part.match(/^(\d+)(?:-(\d+))?$/);
-    if (!m) throw new Error(`Sele\xE7\xE3o inv\xE1lida: "${part}"`);
+    if (!m) throw new Error(`Invalid selection: "${part}"`);
     const a = Number(m[1]);
     const b = m[2] ? Number(m[2]) : a;
     for (let i2 = Math.min(a, b); i2 <= Math.max(a, b); i2++) {
-      if (i2 < 1 || i2 > count) throw new Error(`N\xFAmero fora do intervalo: ${i2} (1-${count})`);
+      if (i2 < 1 || i2 > count) throw new Error(`Number out of range: ${i2} (1-${count})`);
       out.add(i2 - 1);
     }
   }
@@ -901,8 +901,8 @@ import { fileURLToPath } from "node:url";
 import path4 from "node:path";
 var NAME_RE = /^[a-z0-9][a-z0-9._-]{0,63}$/;
 function createProject(db, name) {
-  if (!NAME_RE.test(name)) throw new Error("Nome de projeto inv\xE1lido: use min\xFAsculas, n\xFAmeros, '.', '_' ou '-' (ex.: pisco).");
-  if (getProject(db, name)) throw new Error(`O projeto "${name}" j\xE1 existe.`);
+  if (!NAME_RE.test(name)) throw new Error("Invalid project name: use lowercase letters, digits, '.', '_' or '-' (e.g. pisco).");
+  if (getProject(db, name)) throw new Error(`Project "${name}" already exists.`);
   db.prepare("INSERT INTO projects(name, created_at) VALUES (?, ?)").run(name, nowIso());
   return getProject(db, name);
 }
@@ -911,7 +911,7 @@ function getProject(db, name) {
 }
 function requireProject(db, name) {
   const p = getProject(db, name);
-  if (!p) throw new Error(`Projeto desconhecido: "${name}". Crie-o com: threadrelay project create ${name}`);
+  if (!p) throw new Error(`Unknown project: "${name}". Create it with: threadrelay project create ${name}`);
   return p;
 }
 function listProjects(db) {
@@ -923,7 +923,7 @@ function linkRoot(db, projectName, dir) {
   const existing = db.prepare("SELECT r.root_path, p.name FROM project_roots r JOIN projects p ON p.id = r.project_id WHERE r.root_path = ?").get(root);
   if (existing) {
     if (existing.name === projectName) return root;
-    throw new Error(`Esta pasta j\xE1 est\xE1 associada ao projeto "${existing.name}". Use 'threadrelay project unlink' primeiro.`);
+    throw new Error(`This directory is already linked to project "${existing.name}". Run 'threadrelay project unlink' first.`);
   }
   db.prepare("INSERT INTO project_roots(project_id, root_path, display_path, added_at) VALUES (?, ?, ?, ?)").run(
     p.id,
@@ -1133,7 +1133,7 @@ function searchProject(db, projectId, query, limit = 5, kinds) {
   const kindFilter = kinds?.length ? `AND m.kind IN (${kinds.map(() => "?").join(",")})` : "";
   const rows = db.prepare(
     `SELECT ${SELECT_COLS}, bm25(messages_fts) AS score,
-              snippet(messages_fts, 0, '\xAB', '\xBB', '\u2026', 40) AS snip
+              snippet(messages_fts, 0, '**', '**', '\u2026', 40) AS snip
        FROM messages_fts JOIN messages m ON m.id = messages_fts.rowid JOIN sources s ON s.id = m.source_id
        WHERE messages_fts MATCH ? AND m.project_id = ? AND s.project_id = ? ${kindFilter}
        ORDER BY score LIMIT 60`
@@ -1152,7 +1152,7 @@ function searchProject(db, projectId, query, limit = 5, kinds) {
 }
 
 // src/version.ts
-var VERSION = "0.1.0";
+var VERSION = "0.2.0";
 
 // src/cli.ts
 var HELP = `ThreadRelay ${VERSION} \u2014 local, per-project memory of past ChatGPT conversations.
@@ -1183,23 +1183,23 @@ function fmtDate(iso) {
   return iso ? iso.slice(0, 10) : "----------";
 }
 function printPreview(res) {
-  console.log(`Ficheiro: ${res.fileName} (formato: ${res.format})`);
-  console.log(`${res.conversations.length} conversa(s) candidata(s), ${res.errors.length} com erro.
+  console.log(`File: ${res.fileName} (format: ${res.format})`);
+  console.log(`${res.conversations.length} candidate conversation(s), ${res.errors.length} with errors.
 `);
   res.conversations.forEach((c, i2) => {
     const n = String(i2 + 1).padStart(3);
-    console.log(`${n}. ${fmtDate(c.createdAt)}  ${c.title}  (${c.messages.length} msgs${c.idIsDerived ? ", id derivado do conte\xFAdo" : ""})`);
+    console.log(`${n}. ${fmtDate(c.createdAt)}  ${c.title}  (${c.messages.length} msgs${c.idIsDerived ? ", content-derived id" : ""})`);
     if (c.branchNote) console.log(`      \u26A0 ${c.branchNote}`);
   });
-  for (const e of res.errors) console.log(`  \u2717 #${e.index + 1} ${e.title ?? "(sem t\xEDtulo)"}: ${e.error}`);
+  for (const e of res.errors) console.log(`  \u2717 #${e.index + 1} ${e.title ?? "(untitled)"}: ${e.error}`);
 }
 async function chooseInteractively(count) {
   if (!process.stdin.isTTY) {
-    throw new Error("Nenhuma sele\xE7\xE3o indicada. Use --select 1,3-5, --match <texto> ou --all.");
+    throw new Error("No selection given. Use --select 1,3-5, --match <text> or --all.");
   }
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
   try {
-    const answer = await rl.question("\nConversas a importar (ex.: 1,3-5 | all | none): ");
+    const answer = await rl.question("\nConversations to import (e.g. 1,3-5 | all | none): ");
     return parseSelection(answer, count);
   } finally {
     rl.close();
@@ -1218,7 +1218,7 @@ async function cmdImport(db, args) {
     }
   });
   const file = positionals[0];
-  if (!file || !values.project) throw new Error("Uso: threadrelay import <ficheiro> --project <nome> [--select ...]");
+  if (!file || !values.project) throw new Error("Usage: threadrelay import <file> --project <name> [--select ...]");
   requireProject(db, values.project);
   const res = parseExportFile(file);
   printPreview(res);
@@ -1231,13 +1231,13 @@ async function cmdImport(db, args) {
   } else idx = await chooseInteractively(res.conversations.length);
   const chosen = idx.map((i2) => res.conversations[i2]);
   console.log(`
-Selecionadas: ${chosen.map((c) => `"${c.title}"`).join(", ") || "(nenhuma)"}`);
+Selected: ${chosen.map((c) => `"${c.title}"`).join(", ") || "(none)"}`);
   if (values["dry-run"]) {
-    console.log("--dry-run: nada foi guardado.");
+    console.log("--dry-run: nothing was stored.");
     return;
   }
   if (chosen.length === 0) {
-    console.log("Nada a importar.");
+    console.log("Nothing to import.");
     return;
   }
   const r = importConversations(db, values.project, res.fileName, chosen, {
@@ -1246,7 +1246,7 @@ Selecionadas: ${chosen.map((c) => `"${c.title}"`).join(", ") || "(nenhuma)"}`);
   });
   console.log(
     `
-Importa\xE7\xE3o #${r.importId} para "${values.project}": ${r.selected} selecionada(s) \u2014 ${r.newSources} nova(s), ${r.updatedSources} atualizada(s), ${r.unchangedSources} sem altera\xE7\xF5es; ${r.messagesAdded} mensagem(ns) adicionada(s), ${r.messagesRemoved} removida(s). Fora por sele\xE7\xE3o: ${r.notSelected}. Com erro: ${r.parseErrors}.`
+Import #${r.importId} into "${values.project}": ${r.selected} selected \u2014 ${r.newSources} new, ${r.updatedSources} updated, ${r.unchangedSources} unchanged; ${r.messagesAdded} message(s) added, ${r.messagesRemoved} removed. Not selected: ${r.notSelected}. Errors: ${r.parseErrors}.`
   );
 }
 async function main(argv) {
@@ -1260,9 +1260,9 @@ async function main(argv) {
     return 0;
   }
   if (cmd === "preview") {
-    if (!rest[0]) throw new Error("Uso: threadrelay preview <ficheiro>");
+    if (!rest[0]) throw new Error("Usage: threadrelay preview <file>");
     printPreview(parseExportFile(rest[0]));
-    console.log("\nPr\xE9-visualiza\xE7\xE3o apenas: nada foi guardado.");
+    console.log("\nPreview only: nothing was stored.");
     return 0;
   }
   const db = openDb();
@@ -1272,42 +1272,42 @@ async function main(argv) {
         const [sub, ...a] = rest;
         if (sub === "create") {
           const { values, positionals } = parseArgs({ args: a, allowPositionals: true, options: { root: { type: "string" } } });
-          if (!positionals[0]) throw new Error("Uso: threadrelay project create <nome> [--root <pasta>]");
+          if (!positionals[0]) throw new Error("Usage: threadrelay project create <name> [--root <dir>]");
           createProject(db, positionals[0]);
-          console.log(`Projeto "${positionals[0]}" criado.`);
-          if (values.root) console.log(`Associado a ${linkRoot(db, positionals[0], values.root)}`);
+          console.log(`Project "${positionals[0]}" created.`);
+          if (values.root) console.log(`Linked to ${linkRoot(db, positionals[0], values.root)}`);
         } else if (sub === "link") {
-          if (!a[0] || !a[1]) throw new Error("Uso: threadrelay project link <nome> <pasta>");
-          console.log(`"${a[0]}" associado a ${linkRoot(db, a[0], a[1])}`);
+          if (!a[0] || !a[1]) throw new Error("Usage: threadrelay project link <name> <dir>");
+          console.log(`"${a[0]}" linked to ${linkRoot(db, a[0], a[1])}`);
         } else if (sub === "unlink") {
-          if (!a[0]) throw new Error("Uso: threadrelay project unlink <pasta>");
-          console.log(unlinkRoot(db, a[0]) ? "Associa\xE7\xE3o removida." : "Essa pasta n\xE3o estava associada.");
+          if (!a[0]) throw new Error("Usage: threadrelay project unlink <dir>");
+          console.log(unlinkRoot(db, a[0]) ? "Link removed." : "That directory was not linked.");
         } else if (sub === "list") {
           const ps = listProjects(db);
-          if (!ps.length) console.log("Sem projetos. Crie um com: threadrelay project create <nome>");
+          if (!ps.length) console.log("No projects yet. Create one with: threadrelay project create <name>");
           for (const p of ps) {
-            console.log(`${p.name}  roots: ${projectRoots(db, p.id).join("; ") || "(nenhuma)"}  fontes: ${listSources(db, p.id).length}  codex: ${p.codex_allowed ? "on" : "off"}`);
+            console.log(`${p.name}  roots: ${projectRoots(db, p.id).join("; ") || "(none)"}  sources: ${listSources(db, p.id).length}  codex: ${p.codex_allowed ? "on" : "off"}`);
           }
         } else if (sub === "show") {
           const p = requireProject(db, a[0] ?? "");
           const sources = listSources(db, p.id);
-          console.log(`Projeto: ${p.name}`);
-          console.log(`Base de dados: ${dbPath()}`);
-          console.log(`Pastas associadas: ${projectRoots(db, p.id).join("; ") || "(nenhuma)"}`);
-          console.log(`Consulta ao Codex: ${p.codex_allowed ? "PERMITIDA \u2014 excertos selecionados podem ser enviados \xE0 OpenAI" : "desativada"}`);
-          console.log(`\xDAltima importa\xE7\xE3o: ${lastImport(db, p.id)?.finished_at ?? "nunca"}`);
-          console.log(`Fontes autorizadas (${sources.length}):`);
+          console.log(`Project: ${p.name}`);
+          console.log(`Database: ${dbPath()}`);
+          console.log(`Linked directories: ${projectRoots(db, p.id).join("; ") || "(none)"}`);
+          console.log(`Codex consultation: ${p.codex_allowed ? "ALLOWED \u2014 selected excerpts may be sent to OpenAI" : "disabled"}`);
+          console.log(`Last import: ${lastImport(db, p.id)?.finished_at ?? "never"}`);
+          console.log(`Authorised sources (${sources.length}):`);
           for (const s of sources) console.log(`  [${s.id}] ${fmtDate(s.created_at)} ${s.title} (${s.message_count} msgs)`);
         } else if (sub === "codex") {
-          if (!a[0] || !["on", "off"].includes(a[1])) throw new Error("Uso: threadrelay project codex <nome> on|off");
+          if (!a[0] || !["on", "off"].includes(a[1])) throw new Error("Usage: threadrelay project codex <name> on|off");
           setCodexAllowed(db, a[0], a[1] === "on");
-          console.log(`Consulta ao Codex para "${a[0]}": ${a[1]}`);
+          console.log(`Codex consultation for "${a[0]}": ${a[1]}`);
         } else if (sub === "delete") {
-          if (!a[0]) throw new Error("Uso: threadrelay project delete <nome> --yes");
-          if (!a.includes("--yes")) throw new Error(`Isto apaga todas as fontes de "${a[0]}". Repita com --yes para confirmar.`);
+          if (!a[0]) throw new Error("Usage: threadrelay project delete <name> --yes");
+          if (!a.includes("--yes")) throw new Error(`This deletes every source of "${a[0]}". Repeat with --yes to confirm.`);
           deleteProject(db, a[0]);
-          console.log(`Projeto "${a[0]}" e respetivos dados apagados.`);
-        } else throw new Error("Subcomando desconhecido. Veja: threadrelay help");
+          console.log(`Project "${a[0]}" and its data deleted.`);
+        } else throw new Error("Unknown subcommand. See: threadrelay help");
         return 0;
       }
       case "import":
@@ -1316,23 +1316,23 @@ async function main(argv) {
       case "sources": {
         const p = requireProject(db, rest[0] ?? "");
         const li = lastImport(db, p.id);
-        console.log(`Projeto ${p.name} \u2014 \xFAltima importa\xE7\xE3o: ${li?.finished_at ?? "nunca"}`);
+        console.log(`Project ${p.name} \u2014 last import: ${li?.finished_at ?? "never"}`);
         for (const s of listSources(db, p.id)) {
-          console.log(`[${s.id}] ${fmtDate(s.created_at)}  ${s.title}  (${s.message_count} msgs, importada ${fmtDate(s.last_imported_at)})${s.url ? "  " + s.url : ""}`);
+          console.log(`[${s.id}] ${fmtDate(s.created_at)}  ${s.title}  (${s.message_count} msgs, imported ${fmtDate(s.last_imported_at)})${s.url ? "  " + s.url : ""}`);
           if (s.branch_note) console.log(`     \u26A0 ${s.branch_note}`);
         }
         return 0;
       }
       case "remove-source": {
-        if (!rest[0] || !rest[1]) throw new Error("Uso: threadrelay remove-source <projeto> <id-da-fonte>");
-        console.log(deleteSource(db, rest[0], Number(rest[1])) ? "Fonte apagada." : "Fonte n\xE3o encontrada nesse projeto.");
+        if (!rest[0] || !rest[1]) throw new Error("Usage: threadrelay remove-source <project> <source-id>");
+        console.log(deleteSource(db, rest[0], Number(rest[1])) ? "Source deleted." : "Source not found in that project.");
         return 0;
       }
       case "search": {
         const p = requireProject(db, rest[0] ?? "");
         const q = rest.slice(1).join(" ");
         const results = searchProject(db, p.id, q, 5);
-        if (!results.length) console.log("Sem resultados.");
+        if (!results.length) console.log("No results.");
         for (const r of results) {
           console.log(`
 #${r.message_id}  ${fmtDate(r.message_date)}  [${r.author_role}] ${r.conversation_title}`);
@@ -1343,13 +1343,13 @@ async function main(argv) {
       }
       case "where": {
         const { values } = parseArgs({ args: rest, options: { dir: { type: "string" } } });
-        console.log(`Base de dados: ${dbPath()}`);
+        console.log(`Database: ${dbPath()}`);
         const b = resolveBinding(db, { profile: process.env.THREADRELAY_PROJECT, dirs: [values.dir ?? process.cwd()] });
-        console.log(b.ok ? `Vinculado a "${b.project.name}" (${b.via}: ${b.detail})` : b.reason);
+        console.log(b.ok ? `Bound to "${b.project.name}" (${b.via}: ${b.detail})` : b.reason);
         return 0;
       }
       default:
-        throw new Error(`Comando desconhecido: ${cmd}. Veja: threadrelay help`);
+        throw new Error(`Unknown command: ${cmd}. See: threadrelay help`);
     }
   } finally {
     db.close();
@@ -1359,7 +1359,7 @@ if (!process.env.THREADRELAY_NO_MAIN) {
   main(process.argv.slice(2)).then(
     (code) => process.exit(code),
     (err2) => {
-      console.error(`Erro: ${err2.message}`);
+      console.error(`Error: ${err2.message}`);
       process.exit(1);
     }
   );
