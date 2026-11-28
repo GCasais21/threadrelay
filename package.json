@@ -46,6 +46,12 @@
     ".claude-plugin",
     ".mcp.json",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE"
-  ]
+  ],
+  "homepage": "https://github.com/GCasais21/threadrelay#readme",
+  "bugs": {
+    "url": "https://github.com/GCasais21/threadrelay/issues"
+  },
+  "author": "GCasais21"
 }

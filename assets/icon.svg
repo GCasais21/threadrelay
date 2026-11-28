@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1F3A5F"/>
+      <stop offset="1" stop-color="#0F1E33"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#bg)"/>
+  <g transform="translate(20 -70)">
+  <!-- past conversation bubble -->
+  <path d="M180 250h300a60 60 0 0 1 60 60v150a60 60 0 0 1-60 60H300l-80 70v-70h-40a60 60 0 0 1-60-60V310a60 60 0 0 1 60-60z" fill="#F2C14E"/>
+  <rect x="190" y="320" width="250" height="34" rx="17" fill="#1F3A5F" opacity=".85"/>
+  <rect x="190" y="390" width="170" height="34" rx="17" fill="#1F3A5F" opacity=".85"/>
+  <!-- the relay thread -->
+  <path d="M585 385 C 720 385, 790 470, 790 560" fill="none" stroke="#F2C14E" stroke-width="28" stroke-linecap="round" stroke-dasharray="2 54"/>
+  <!-- code / current work bubble -->
+  <path d="M544 600h300a60 60 0 0 1 60 60v150a60 60 0 0 1-60 60h-40v70l-80-70H544a60 60 0 0 1-60-60V660a60 60 0 0 1 60-60z" fill="#7FD1AE"/>
+  <path d="M620 690l-50 45 50 45M760 690l50 45-50 45M715 675l-50 120" fill="none" stroke="#0F1E33" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

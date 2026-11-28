@@ -1,6 +1,34 @@
-# ThreadRelay
+<p align="center"><img src=".claude-plugin/icon.png" width="128" alt="ThreadRelay icon"></p>
 
-Recover past project decisions in Claude Code, with sources and optional Codex consultation.
+<h1 align="center">ThreadRelay</h1>
+
+<p align="center">Recover past project decisions in Claude Code, with sources and optional Codex consultation.</p>
+
+<p align="center">
+  <a href="https://github.com/GCasais21/threadrelay/actions/workflows/ci.yml"><img src="https://github.com/GCasais21/threadrelay/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/GCasais21/threadrelay/releases"><img src="https://img.shields.io/github/v/release/GCasais21/threadrelay?include_prereleases" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License: GPL-3.0"></a>
+  <img src="https://img.shields.io/badge/node-%E2%89%A522.13-339933" alt="Node.js 22.13 or later">
+  <img src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey" alt="Platforms">
+</p>
+
+## Quick start
+
+Inside Claude Code (Node.js 22.13 or later must be installed):
+
+```
+/plugin marketplace add GCasais21/threadrelay
+/plugin install threadrelay@threadrelay
+/reload-plugins
+```
+
+Then open your project's repository in Claude Code and run:
+
+```
+/threadrelay:configurar C:\Users\you\Downloads\chatgpt-export.zip
+```
+
+Claude creates the project, links the repository, shows the conversations in your export and imports **only the ones you pick**. After that, ask normally (*"do we still use the inductive charger?"*) or run `/threadrelay:retomar <topic>`.
 
 You plan in ChatGPT and build in Claude Code. ThreadRelay lets Claude search **the conversations you chose to import for a project**. Every answer comes with the conversation title, the date, the author role and a link back to the source. When a question needs a second technical opinion, Claude can also ask Codex through the official OpenAI plugin, if you allow it for that project.
 
@@ -19,7 +47,7 @@ Claude: "No, it was postponed to v2 on 2026-06-02 (source above). But firmware/p
 - **Local copy only.** ChatGPT has no API for reading your conversations, so ThreadRelay works from the [official data export](https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data). You preview it, pick the conversations you want, and assign them to a project. Nothing else gets stored.
 - **One SQLite database per installation**, kept outside your repositories (see [Data location](#data-location)). It uses full-text search (FTS5) and ignores accents. Portuguese and English both work.
 - **A read-only MCP server** that answers for one project only: the project linked to the repository the session runs in. The server checks this itself. A project name sent by the model can never switch to another project.
-- **A skill** (`/threadrelay:retomar`) that tells Claude when to search and how to weigh the evidence. An explicit user decision outranks an assistant suggestion. A test result mentioned in a conversation is a claim, not proof. When two decisions conflict, Claude shows both. When no source exists, Claude says it is missing.
+- **Two skills.** `/threadrelay:configurar` walks you through setup, import and data management from inside Claude Code. `/threadrelay:retomar`, the main one, tells Claude when to search and how to weigh the evidence. An explicit user decision outranks an assistant suggestion. A test result mentioned in a conversation is a claim, not proof. When two decisions conflict, Claude shows both. When no source exists, Claude says it is missing.
 
 | MCP tool | Input | Output |
 |---|---|---|
@@ -36,7 +64,7 @@ All tools also accept an optional `project`. If it differs from the bound projec
 - Claude Code with plugin support.
 - Optional: the [OpenAI Codex plugin for Claude Code](https://github.com/openai/codex-plugin-cc).
 
-## Install on Windows
+## Detailed install (Windows)
 
 1. Install Node.js LTS (PowerShell):
 
@@ -45,7 +73,18 @@ All tools also accept an optional `project`. If it differs from the bound projec
    node --version   # must be v22.13 or later
    ```
 
-2. Get ThreadRelay and put the `threadrelay` CLI on your PATH. The built files in `dist\` are committed, so you don't need a build step:
+2. Install the plugin in Claude Code. Inside a Claude Code session:
+
+   ```
+   /plugin marketplace add GCasais21/threadrelay
+   /plugin install threadrelay@threadrelay
+   ```
+
+   Claude Code 2.1.275 and later also accept `/plugin install threadrelay --marketplace GCasais21/threadrelay`. To use a local clone instead of GitHub, run `/plugin marketplace add C:\Users\<you>\threadrelay` and then the same install command.
+
+3. Restart Claude Code (or run `/reload-plugins`). `/mcp` should list `plugin:threadrelay:threadrelay` as connected, and `/threadrelay:configurar` should be available.
+
+4. *Optional:* put the `threadrelay` CLI on your PATH, for managing data from a terminal. The plugin already includes the CLI, and `/threadrelay:configurar` uses that copy, so you only need this step if you want to run commands yourself. The built files in `dist\` are committed, so there is no build step:
 
    ```powershell
    git clone https://github.com/GCasais21/threadrelay.git $HOME\threadrelay
@@ -56,20 +95,13 @@ All tools also accept an optional `project`. If it differs from the bound projec
 
    If you'd rather not install globally, use `node $HOME\threadrelay\dist\cli.mjs` wherever this README says `threadrelay`.
 
-3. Install the plugin in Claude Code. Inside a Claude Code session:
-
-   ```
-   /plugin marketplace add GCasais21/threadrelay
-   /plugin install threadrelay@threadrelay
-   ```
-
-   To use your local clone instead of GitHub, run `/plugin marketplace add C:\Users\<you>\threadrelay` and then the same install command. Claude Code 2.1.275 and later also accept `/plugin install threadrelay --marketplace GCasais21/threadrelay`.
-
-4. Restart Claude Code (or run `/reload-plugins`). `/mcp` should list `plugin:threadrelay:threadrelay` as connected.
+To update later: `/plugin marketplace update threadrelay`.
 
 macOS and Linux use the same steps with your usual shell. CI runs the test suite on Windows, macOS and Linux (see `.github/workflows/ci.yml`). Real-world use has so far only been verified on Linux, so treat Windows and macOS as **unverified** until you have tried them.
 
 ## Set up a project
+
+The easiest way is `/threadrelay:configurar` inside Claude Code, in the project's repository. Here is the same thing done with the CLI:
 
 ```powershell
 # 1. Create a project and link its repository root
@@ -208,9 +240,13 @@ npm run demo
 npm run make-demo-export   # regenerate the fictional export
 ```
 
-Layout: `src/importer/parse.ts` (export parsing), `src/store.ts` (projects, import, deletion), `src/search.ts` (FTS search and evidence labels), `src/scope.ts` (project binding), `src/mcp-server.ts`, `src/cli.ts`, `skills/retomar/SKILL.md`, `.claude-plugin/` and `.mcp.json` (plugin). `dist/` is the bundled output that the plugin runs. Rebuild it with `npm run build` and commit it.
+Layout: `src/importer/parse.ts` (export parsing), `src/store.ts` (projects, import, deletion), `src/search.ts` (FTS search and evidence labels), `src/scope.ts` (project binding), `src/mcp-server.ts`, `src/cli.ts`, `skills/retomar/SKILL.md` and `skills/configurar/SKILL.md`, `.claude-plugin/` (manifest, marketplace, icon) and `.mcp.json` (plugin). The icon source is `assets/icon.svg`. `dist/` is the bundled output that the plugin runs. Rebuild it with `npm run build` and commit it.
 
 When you work on ThreadRelay itself, Claude Code may offer the repository's `.mcp.json` as a project server. Decline it: `${CLAUDE_PLUGIN_ROOT}` is only set when the file is loaded as a plugin.
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, tests and the release process, and [SECURITY.md](SECURITY.md) to report a vulnerability privately. Changes are listed in [CHANGELOG.md](CHANGELOG.md). Please never attach real conversations or exports to issues.
 
 ## Roadmap
 
