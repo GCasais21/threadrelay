@@ -16,7 +16,7 @@ test("versions match across package, source and plugin manifests", () => {
 });
 
 test("plugin ships its runtime, skills and icon", () => {
-  for (const f of ["dist/mcp-server.mjs", "dist/cli.mjs", ".mcp.json", "skills/retomar/SKILL.md", "skills/configurar/SKILL.md", ".claude-plugin/icon.png"]) {
+  for (const f of ["dist/mcp-server.mjs", "dist/cli.mjs", ".mcp.json", "skills/recall/SKILL.md", "skills/setup/SKILL.md", ".claude-plugin/icon.png"]) {
     assert.ok(fs.existsSync(f), `${f} missing`);
   }
   const mcp = json(".mcp.json");

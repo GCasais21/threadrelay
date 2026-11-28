@@ -1,5 +1,5 @@
 {
   "version": "0.4.3",
-  "bundled_offline": ["OLA", "OBRIGADO", "SIM", "NAO", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"],
-  "download_on_demand": ["BOM_DIA", "BOA_NOITE", "AJUDA", "AGUA", "M", "N", "O", "P"]
+  "bundled_offline": ["HELLO", "THANK_YOU", "YES", "NO", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L"],
+  "download_on_demand": ["GOOD_MORNING", "GOOD_NIGHT", "HELP", "WATER", "M", "N", "O", "P"]
 }

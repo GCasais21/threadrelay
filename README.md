@@ -5,8 +5,8 @@
 <p align="center">Recover past project decisions in Claude Code, with sources and optional Codex consultation.</p>
 
 <p align="center">
-  <a href="https://github.com/GCasais21/threadrelay/actions/workflows/ci.yml"><img src="https://github.com/GCasais21/threadrelay/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/GCasais21/threadrelay/releases"><img src="https://img.shields.io/github/v/release/GCasais21/threadrelay?include_prereleases" alt="Release"></a>
+  <a href="https://github.com/traceforge-lab/threadrelay/actions/workflows/ci.yml"><img src="https://github.com/traceforge-lab/threadrelay/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/traceforge-lab/threadrelay/releases"><img src="https://img.shields.io/github/v/release/traceforge-lab/threadrelay?include_prereleases" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License: GPL-3.0"></a>
   <img src="https://img.shields.io/badge/node-%E2%89%A522.13-339933" alt="Node.js 22.13 or later">
   <img src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey" alt="Platforms">
@@ -17,7 +17,7 @@
 Inside Claude Code (Node.js 22.13 or later must be installed):
 
 ```
-/plugin marketplace add GCasais21/threadrelay
+/plugin marketplace add traceforge-lab/threadrelay
 /plugin install threadrelay@threadrelay
 /reload-plugins
 ```
@@ -25,20 +25,20 @@ Inside Claude Code (Node.js 22.13 or later must be installed):
 Then open your project's repository in Claude Code and run:
 
 ```
-/threadrelay:configurar C:\Users\you\Downloads\chatgpt-export.zip
+/threadrelay:setup C:\Users\you\Downloads\chatgpt-export.zip
 ```
 
-Claude creates the project, links the repository, shows the conversations in your export and imports **only the ones you pick**. After that, ask normally (*"do we still use the inductive charger?"*) or run `/threadrelay:retomar <topic>`.
+Claude creates the project, links the repository, shows the conversations in your export and imports **only the ones you pick**. After that, ask normally (*"do we still use the inductive charger?"*) or run `/threadrelay:recall <topic>`.
 
 You plan in ChatGPT and build in Claude Code. ThreadRelay lets Claude search **the conversations you chose to import for a project**. Every answer comes with the conversation title, the date, the author role and a link back to the source. When a question needs a second technical opinion, Claude can also ask Codex through the official OpenAI plugin, if you allow it for that project.
 
 ```
 You: "Do we still have inductive charging?"
-Claude → search_project_history("carregamento indutivo")
-  • 2026-06-02 [user] Pisco — revisão da BOM v1    explicit user decision
-    «Decidimos adiar o carregamento indutivo para a v2. Na v1 fica só USB-C…»
+Claude → search_project_history("inductive charging")
+  • 2026-06-02 [user] Pisco — v1 BOM review    explicit user decision
+    "We decided to postpone inductive charging to v2. v1 ships with USB-C only…"
     https://chatgpt.com/c/…
-  • 2026-03-10 [assistant] Pisco — arquitetura de energia    past suggestion, not a decision
+  • 2026-03-10 [assistant] Pisco — power architecture    past suggestion, not a decision
 Claude: "No, it was postponed to v2 on 2026-06-02 (source above). But firmware/power.c:9 still calls bq51013b_init()…"
 ```
 
@@ -47,7 +47,7 @@ Claude: "No, it was postponed to v2 on 2026-06-02 (source above). But firmware/p
 - **Local copy only.** ChatGPT has no API for reading your conversations, so ThreadRelay works from the [official data export](https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data). You preview it, pick the conversations you want, and assign them to a project. Nothing else gets stored.
 - **One SQLite database per installation**, kept outside your repositories (see [Data location](#data-location)). It uses full-text search (FTS5) and ignores accents. Portuguese and English both work.
 - **A read-only MCP server** that answers for one project only: the project linked to the repository the session runs in. The server checks this itself. A project name sent by the model can never switch to another project.
-- **Two skills.** `/threadrelay:configurar` walks you through setup, import and data management from inside Claude Code. `/threadrelay:retomar`, the main one, tells Claude when to search and how to weigh the evidence. An explicit user decision outranks an assistant suggestion. A test result mentioned in a conversation is a claim, not proof. When two decisions conflict, Claude shows both. When no source exists, Claude says it is missing.
+- **Two skills.** `/threadrelay:setup` walks you through setup, import and data management from inside Claude Code. `/threadrelay:recall`, the main one, tells Claude when to search and how to weigh the evidence. An explicit user decision outranks an assistant suggestion. A test result mentioned in a conversation is a claim, not proof. When two decisions conflict, Claude shows both. When no source exists, Claude says it is missing.
 
 | MCP tool | Input | Output |
 |---|---|---|
@@ -76,18 +76,18 @@ All tools also accept an optional `project`. If it differs from the bound projec
 2. Install the plugin in Claude Code. Inside a Claude Code session:
 
    ```
-   /plugin marketplace add GCasais21/threadrelay
+   /plugin marketplace add traceforge-lab/threadrelay
    /plugin install threadrelay@threadrelay
    ```
 
-   Claude Code 2.1.275 and later also accept `/plugin install threadrelay --marketplace GCasais21/threadrelay`. To use a local clone instead of GitHub, run `/plugin marketplace add C:\Users\<you>\threadrelay` and then the same install command.
+   Claude Code 2.1.275 and later also accept `/plugin install threadrelay --marketplace traceforge-lab/threadrelay`. To use a local clone instead of GitHub, run `/plugin marketplace add C:\Users\<you>\threadrelay` and then the same install command.
 
-3. Restart Claude Code (or run `/reload-plugins`). `/mcp` should list `plugin:threadrelay:threadrelay` as connected, and `/threadrelay:configurar` should be available.
+3. Restart Claude Code (or run `/reload-plugins`). `/mcp` should list `plugin:threadrelay:threadrelay` as connected, and `/threadrelay:setup` should be available.
 
-4. *Optional:* put the `threadrelay` CLI on your PATH, for managing data from a terminal. The plugin already includes the CLI, and `/threadrelay:configurar` uses that copy, so you only need this step if you want to run commands yourself. The built files in `dist\` are committed, so there is no build step:
+4. *Optional:* put the `threadrelay` CLI on your PATH, for managing data from a terminal. The plugin already includes the CLI, and `/threadrelay:setup` uses that copy, so you only need this step if you want to run commands yourself. The built files in `dist\` are committed, so there is no build step:
 
    ```powershell
-   git clone https://github.com/GCasais21/threadrelay.git $HOME\threadrelay
+   git clone https://github.com/traceforge-lab/threadrelay.git $HOME\threadrelay
    cd $HOME\threadrelay
    npm install -g .
    threadrelay --version
@@ -101,7 +101,7 @@ macOS and Linux use the same steps with your usual shell. CI runs the test suite
 
 ## Set up a project
 
-The easiest way is `/threadrelay:configurar` inside Claude Code, in the project's repository. Here is the same thing done with the CLI:
+The easiest way is `/threadrelay:setup` inside Claude Code, in the project's repository. Here is the same thing done with the CLI:
 
 ```powershell
 # 1. Create a project and link its repository root
@@ -119,7 +119,7 @@ threadrelay project create signbridge --root C:\dev\signbridge
 threadrelay import C:\Downloads\chatgpt-export.zip --project signbridge --match SignBridge
 ```
 
-Then open (or restart) Claude Code in `C:\dev\pisco` and ask a test question, for example *"Use ThreadRelay: what did we decide about charging?"*, or run `/threadrelay:retomar charging`.
+Then open (or restart) Claude Code in `C:\dev\pisco` and ask a test question, for example *"Use ThreadRelay: what did we decide about charging?"*, or run `/threadrelay:recall charging`.
 
 ThreadRelay accepts:
 - the official export **ZIP** (it reads `conversations.json`, including split `conversations-NNN.json` files);
@@ -138,7 +138,7 @@ ThreadRelay accepts:
 | Delete a project and all its data | `threadrelay project delete pisco --yes` |
 | Unlink a folder | `threadrelay project unlink C:\dev\pisco` |
 | Check which project a folder binds to | `threadrelay where --dir C:\dev\pisco` |
-| Search from the terminal | `threadrelay search pisco carregamento indutivo` |
+| Search from the terminal | `threadrelay search pisco inductive charging` |
 
 ### Import guarantees
 
@@ -164,7 +164,7 @@ claude mcp add threadrelay-pisco --scope local -e THREADRELAY_PROJECT=pisco -- n
 
 ## Reproducible demo (fictional data)
 
-The repository ships fictional data: `examples/demo-export.zip`, an export in the ChatGPT format with six conversations (Pisco, SignBridge, and one unrelated chat that gets left out by selection), and two tiny fictional repositories in `examples/repos/`.
+The repository ships fictional data: `examples/demo-export.zip`, an export in the ChatGPT format with six conversations (Pisco, SignBridge, and one unrelated recipe chat that gets left out by selection), and two tiny fictional repositories in `examples/repos/`.
 
 ```powershell
 cd $HOME\threadrelay
@@ -174,7 +174,7 @@ npm run demo
 
 The demo uses a throwaway data folder (`.demo-home\`, git-ignored). It creates both projects, imports by selection, re-imports to show nothing gets duplicated, then drives the real MCP server over stdio and shows:
 
-- the Pisco session recovering "adiar o carregamento indutivo para a v2" with its date, excerpt and link, with the older March proposal labelled as a suggestion. `examples/repos/pisco/firmware/power.c` still calls `bq51013b_init()`, so Claude has a real mismatch to point out;
+- the Pisco session recovering "We decided to postpone inductive charging to v2" with its date, excerpt and link, with the older March proposal labelled as a suggestion. `examples/repos/pisco/firmware/power.c` still calls `bq51013b_init()`, so Claude has a real mismatch to point out;
 - the Pisco session being refused when it asks for `signbridge` by name, and getting zero results for a SignBridge-only term;
 - SignBridge separating the requirement (≥ 40 offline gestures), the airplane-mode test claim (build 0.4.2), and two conflicting decisions (TensorFlow Lite vs MediaPipe), flagged instead of silently resolved.
 
@@ -184,7 +184,7 @@ To try it inside Claude Code with the demo data:
 $env:THREADRELAY_HOME = "$HOME\threadrelay\.demo-home"
 cd $HOME\threadrelay\examples\repos\pisco
 claude --plugin-dir $HOME\threadrelay
-# then ask: "Ainda temos carregamento indutivo no Pisco? Verifica o firmware."
+# then ask: "Do we still have inductive charging in Pisco? Check the firmware."
 ```
 
 ## Optional: second opinion from Codex
@@ -208,7 +208,7 @@ ThreadRelay works fully without Codex. To add Codex:
 
 3. Ask something that needs technical reasoning, for example: *"Continue the Pisco firmware. If the code depends on components we dropped, recover the last decision, check the repo, and ask Codex for a suggested change."*
 
-`get_project_context` then reports `codex_consultation: "allowed"`. The skill tells Claude to delegate through the Codex plugin (the `codex:codex-rescue` subagent, or you can type `/codex:rescue …` yourself) with a self-contained brief containing **only** the question, the few excerpts it selected (with references) and the relevant code. The answer is labelled **"Proposta do Codex"**, and Claude still checks it and owns the implementation. ThreadRelay does not ship its own OpenAI client.
+`get_project_context` then reports `codex_consultation: "allowed"`. The skill tells Claude to delegate through the Codex plugin (the `codex:codex-rescue` subagent, or you can type `/codex:rescue …` yourself) with a self-contained brief containing **only** the question, the few excerpts it selected (with references) and the relevant code. The answer is labelled **"Codex proposal"**, and Claude still checks it and owns the implementation. ThreadRelay does not ship its own OpenAI client.
 
 Turn it off at any time with `threadrelay project codex pisco off`.
 
@@ -240,7 +240,7 @@ npm run demo
 npm run make-demo-export   # regenerate the fictional export
 ```
 
-Layout: `src/importer/parse.ts` (export parsing), `src/store.ts` (projects, import, deletion), `src/search.ts` (FTS search and evidence labels), `src/scope.ts` (project binding), `src/mcp-server.ts`, `src/cli.ts`, `skills/retomar/SKILL.md` and `skills/configurar/SKILL.md`, `.claude-plugin/` (manifest, marketplace, icon) and `.mcp.json` (plugin). The icon source is `assets/icon.svg`. `dist/` is the bundled output that the plugin runs. Rebuild it with `npm run build` and commit it.
+Layout: `src/importer/parse.ts` (export parsing), `src/store.ts` (projects, import, deletion), `src/search.ts` (FTS search and evidence labels), `src/scope.ts` (project binding), `src/mcp-server.ts`, `src/cli.ts`, `skills/recall/SKILL.md` and `skills/setup/SKILL.md`, `.claude-plugin/` (manifest, marketplace, icon) and `.mcp.json` (plugin). The icon source is `assets/icon.svg`. `dist/` is the bundled output that the plugin runs. Rebuild it with `npm run build` and commit it.
 
 When you work on ThreadRelay itself, Claude Code may offer the repository's `.mcp.json` as a project server. Decline it: `${CLAUDE_PLUGIN_ROOT}` is only set when the file is loaded as a plugin.
 

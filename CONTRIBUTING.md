@@ -13,7 +13,7 @@ Thanks for helping! Issues and pull requests are welcome in English or Portugues
 Requires Node.js 22.13 or later.
 
 ```bash
-git clone https://github.com/GCasais21/threadrelay.git
+git clone https://github.com/traceforge-lab/threadrelay.git
 cd threadrelay
 npm install
 npm run typecheck

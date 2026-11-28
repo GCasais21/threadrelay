@@ -57,13 +57,13 @@ before(() => {
   home = fs.mkdtempSync(path.join(os.tmpdir(), "threadrelay-it-"));
   cli("project", "create", "pisco", "--root", PISCO);
   cli("project", "create", "signbridge", "--root", SIGNBRIDGE);
-  // Only Pisco conversations go to pisco; the cooking chat (#4) is left out by selection.
+  // Only Pisco conversations go to pisco; the recipe chat (#4) is left out by selection.
   const out = cli("import", ZIP, "--project", "pisco", "--select", "1-3");
-  assert.match(out, /3 selecionada\(s\) — 3 nova\(s\)/);
-  assert.match(out, /Fora por seleção: 3/);
+  assert.match(out, /3 selected — 3 new/);
+  assert.match(out, /Not selected: 3/);
   cli("import", ZIP, "--project", "signbridge", "--match", "SignBridge");
   // Second import of the same file: no duplicates.
-  assert.match(cli("import", ZIP, "--project", "pisco", "--select", "1-3"), /0 nova\(s\), 0 atualizada\(s\), 3 sem alterações; 0 mensagem/);
+  assert.match(cli("import", ZIP, "--project", "pisco", "--select", "1-3"), /0 new, 0 updated, 3 unchanged; 0 message/);
 });
 
 after(async () => {
@@ -79,20 +79,20 @@ test("exposes the four read-only tools", async () => {
 
 test("Pisco session recovers the old decision with date, excerpt and source", async () => {
   const c = await connect({ cwd: path.join(PISCO, "firmware") });
-  const { json } = await call(c, "search_project_history", { query: "Ainda temos carregamento indutivo?" });
+  const { json } = await call(c, "search_project_history", { query: "Do we still have inductive charging?" });
   assert.equal(json.project, "pisco");
   assert.ok(json.last_import);
   const top = json.results[0];
   assert.equal(top.author_role, "user");
   assert.equal(top.kind, "user_decision");
   assert.equal(top.message_date, "2026-06-02T14:10:00.000Z");
-  assert.match(top.excerpt, /Decidimos adiar o carregamento indutivo para a v2/);
-  assert.equal(top.conversation_title, "Pisco — revisão da BOM v1");
+  assert.match(top.excerpt, /We decided to postpone inductive charging to v2/);
+  assert.equal(top.conversation_title, "Pisco — v1 BOM review");
   assert.equal(top.url, "https://chatgpt.com/c/6a1f0c2e-0002-4d6e-9c11-pisco0000002");
-  // The abandoned edit ("manter o carregamento indutivo") is never returned.
-  assert.ok(!json.results.some((r: any) => /manter o carregamento indutivo/.test(r.excerpt)));
+  // The abandoned edit ("keep inductive charging") is never returned.
+  assert.ok(!json.results.some((r: any) => /keep inductive charging/.test(r.excerpt)));
   // The older proposal is returned, labelled as a suggestion / earlier statement.
-  const older = json.results.find((r: any) => r.conversation_title === "Pisco — arquitetura de energia" && r.author_role === "assistant");
+  const older = json.results.find((r: any) => r.conversation_title === "Pisco — power architecture" && r.author_role === "assistant");
   assert.match(older.evidence_status, /suggestion/);
 
   const ex = await call(c, "get_source_excerpt", { message_id: top.message_id, context: 1 });
@@ -103,11 +103,11 @@ test("Pisco session recovers the old decision with date, excerpt and source", as
 test("a Pisco session cannot read SignBridge, even when asked by name", async () => {
   const c = await connect({ cwd: PISCO });
   for (const tool of ["search_project_history", "get_project_context", "list_project_sources"]) {
-    const r = await call(c, tool, { project: "signbridge", query: "gestos LGP offline" });
+    const r = await call(c, tool, { project: "signbridge", query: "LGP gestures offline" });
     assert.ok(r.isError, `${tool} must refuse`);
     assert.match(r.text, /bound to project "pisco"/);
   }
-  const own = await call(c, "search_project_history", { query: "gestos LGP offline modo avião", limit: 10 });
+  const own = await call(c, "search_project_history", { query: "LGP gestures offline airplane mode", limit: 10 });
   assert.ok(own.json.results.every((r: any) => r.conversation_title.startsWith("Pisco")), "only Pisco sources");
   const lgp = await call(c, "search_project_history", { query: "LGP" });
   assert.equal(lgp.json.result_count, 0);
@@ -115,7 +115,7 @@ test("a Pisco session cannot read SignBridge, even when asked by name", async ()
 
   // Guessing a SignBridge message id from a Pisco session returns nothing.
   const sb = await connect({ cwd: SIGNBRIDGE });
-  const sbHit = (await call(sb, "search_project_history", { query: "modo avião" })).json.results[0];
+  const sbHit = (await call(sb, "search_project_history", { query: "airplane mode" })).json.results[0];
   const leak = await call(c, "get_source_excerpt", { message_id: sbHit.message_id });
   assert.ok(leak.isError);
   assert.match(leak.text, /does not exist in project "pisco"/);
@@ -123,19 +123,19 @@ test("a Pisco session cannot read SignBridge, even when asked by name", async ()
 
 test("SignBridge separates requirement, test claim and conflicting decisions", async () => {
   const c = await connect({ cwd: SIGNBRIDGE });
-  const req = (await call(c, "search_project_history", { query: "requisito gestos LGP offline" })).json;
-  const requirement = req.results.find((r: any) => /pelo menos 40 gestos LGP/.test(r.excerpt));
+  const req = (await call(c, "search_project_history", { query: "requirement LGP gestures offline" })).json;
+  const requirement = req.results.find((r: any) => /at least 40 LGP/.test(r.excerpt));
   assert.equal(requirement.kind, "user_requirement");
-  const testClaim = req.results.find((r: any) => /modo avião/.test(r.excerpt));
+  const testClaim = req.results.find((r: any) => /airplane mode/.test(r.excerpt));
   assert.match(testClaim.evidence_status, /test result that ThreadRelay cannot verify/);
 
-  const conflict = (await call(c, "search_project_history", { query: "decidimos usar reconhecimento de gestos" })).json;
+  const conflict = (await call(c, "search_project_history", { query: "we decided to use gesture recognition" })).json;
   assert.ok(conflict.conflict_note, "two incompatible decisions must be flagged");
 });
 
 test("an unlinked directory gets no data and an explanation", async () => {
   const c = await connect({ cwd: os.tmpdir() });
-  const r = await call(c, "search_project_history", { query: "indutivo" });
+  const r = await call(c, "search_project_history", { query: "inductive" });
   assert.ok(r.isError);
   assert.match(r.text, /No ThreadRelay project is linked/);
   assert.match(r.text, /threadrelay project link/);
@@ -145,10 +145,10 @@ test("explicit MCP profile and MCP roots both bind the session", async () => {
   const viaProfile = await connect({ cwd: os.tmpdir(), env: { THREADRELAY_PROJECT: "signbridge" } });
   assert.equal((await call(viaProfile, "get_project_context")).json.project, "signbridge");
   const viaRoots = await connect({ cwd: os.tmpdir(), roots: [PISCO] });
-  const ctx = (await call(viaRoots, "get_project_context", { topic: "carregamento indutivo" })).json;
+  const ctx = (await call(viaRoots, "get_project_context", { topic: "inductive charging" })).json;
   assert.equal(ctx.project, "pisco");
   assert.equal(ctx.codex_consultation, "disabled");
-  assert.match(ctx.decisions[0].excerpt, /adiar o carregamento indutivo/);
+  assert.match(ctx.decisions[0].excerpt, /postpone inductive charging/);
   const bad = await connect({ cwd: PISCO, env: { THREADRELAY_PROJECT: "nope" } });
   assert.ok((await call(bad, "list_project_sources")).isError);
 });

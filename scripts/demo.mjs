@@ -44,7 +44,7 @@ async function ask(c, label, name, args) {
   if (j.results) {
     console.log(`   project=${j.project} last_import=${j.last_import} results=${j.result_count}`);
     for (const x of j.results.slice(0, 3)) {
-      console.log(`   • ${x.message_date?.slice(0, 10)} [${x.author_role}] ${x.conversation_title}\n     ${x.evidence_status}\n     «${x.excerpt.replace(/\s+/g, " ").slice(0, 160)}»\n     ${x.url ?? x.reference}`);
+      console.log(`   • ${x.message_date?.slice(0, 10)} [${x.author_role}] ${x.conversation_title}\n     ${x.evidence_status}\n     "${x.excerpt.replace(/\s+/g, " ").slice(0, 160)}"\n     ${x.url ?? x.reference}`);
     }
     if (j.conflict_note) console.log(`   ⚠ ${j.conflict_note}`);
     if (j.missing_evidence_note) console.log(`   ⚠ ${j.missing_evidence_note}`);
@@ -53,15 +53,15 @@ async function ask(c, label, name, args) {
 
 console.log("\n=== Claude Code session opened in examples/repos/pisco ===");
 const p = await session(path.join(pisco, "firmware"));
-await ask(p, "Pisco: «Ainda temos carregamento indutivo?»", "search_project_history", { query: "Ainda temos carregamento indutivo?" });
-await ask(p, "Pisco tries to read SignBridge by name", "search_project_history", { project: "signbridge", query: "gestos LGP" });
+await ask(p, "Pisco: \"Do we still have inductive charging?\"", "search_project_history", { query: "Do we still have inductive charging?" });
+await ask(p, "Pisco tries to read SignBridge by name", "search_project_history", { project: "signbridge", query: "LGP gestures" });
 await ask(p, "Pisco searches a SignBridge-only term", "search_project_history", { query: "LGP" });
 console.log("\n   (firmware/power.c still calls bq51013b_init(): Claude should flag the mismatch with the 2026-06-02 decision.)");
 
 console.log("\n=== Claude Code session opened in examples/repos/signbridge ===");
 const s = await session(signbridge);
-await ask(s, "SignBridge: «Quais gestos LGP já funcionam offline?»", "search_project_history", { query: "gestos LGP funcionam offline modo avião requisito" });
-await ask(s, "SignBridge: conflicting model decisions", "search_project_history", { query: "decidimos usar reconhecimento de gestos" });
+await ask(s, "SignBridge: \"Which LGP gestures already work offline?\"", "search_project_history", { query: "LGP gestures work offline airplane mode requirement" });
+await ask(s, "SignBridge: conflicting model decisions", "search_project_history", { query: "we decided to use gesture recognition" });
 await p.close();
 await s.close();
 console.log("\nDemo data lives in .demo-home/ (git-ignored). Delete it whenever you like.");

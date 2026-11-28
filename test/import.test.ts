@@ -18,15 +18,15 @@ test("parses the official ZIP and the bare conversations.json identically", () =
   assert.equal(a.conversations.length, 6);
   assert.deepEqual(a.conversations.map((c) => c.externalId), b.conversations.map((c) => c.externalId));
   const bom = a.conversations.find((c) => c.title.includes("BOM"))!;
-  assert.match(bom.branchNote ?? "", /ramifica/);
+  assert.match(bom.branchNote ?? "", /branch point/);
   assert.equal(bom.url, "https://chatgpt.com/c/6a1f0c2e-0002-4d6e-9c11-pisco0000002");
 });
 
 test("indexes only the active branch of an edited conversation", () => {
   const bom = parseExportFile(ZIP).conversations.find((c) => c.title.includes("BOM"))!;
   const texts = bom.messages.map((m) => m.text).join("\n");
-  assert.match(texts, /Decidimos adiar o carregamento indutivo/);
-  assert.doesNotMatch(texts, /manter o carregamento indutivo/);
+  assert.match(texts, /We decided to postpone inductive charging/);
+  assert.doesNotMatch(texts, /keep inductive charging/);
   assert.ok(!bom.messages.some((m) => m.role === "system"));
 });
 
@@ -60,7 +60,7 @@ test("conversations without stable ids get content-derived keys and still dedupe
     f,
     JSON.stringify({
       format: "threadrelay-conversations",
-      conversations: [{ title: "Nota", messages: [{ role: "user", text: "Decidimos usar LoRa.", created_at: "2026-01-01T00:00:00Z" }] }],
+      conversations: [{ title: "Note", messages: [{ role: "user", text: "We decided to use LoRa.", created_at: "2026-01-01T00:00:00Z" }] }],
     })
   );
   const db = openDb(":memory:");
@@ -74,9 +74,9 @@ test("invalid exports are reported without touching the index", () => {
   const dir = tmp();
   const bad = path.join(dir, "broken.json");
   fs.writeFileSync(bad, "[{\"title\": \"ok\"");
-  assert.throws(() => parseExportFile(bad), /JSON inválido/);
+  assert.throws(() => parseExportFile(bad), /Invalid JSON/);
   const partial = path.join(dir, "partial.json");
-  fs.writeFileSync(partial, JSON.stringify([{ title: "sem mapping" }, JSON.parse(fs.readFileSync(JSON_FILE, "utf8"))[0]]));
+  fs.writeFileSync(partial, JSON.stringify([{ title: "no mapping" }, JSON.parse(fs.readFileSync(JSON_FILE, "utf8"))[0]]));
   const r = parseExportFile(partial);
   assert.equal(r.conversations.length, 1);
   assert.equal(r.errors.length, 1);
@@ -116,18 +116,18 @@ test("delete by conversation and by project", () => {
   db.exec("INSERT INTO messages_fts(messages_fts) VALUES ('integrity-check')");
 });
 
-test("search ignores accents and ranks the explicit decision first", () => {
+test("search ranks the explicit decision first", () => {
   const db = openDb(":memory:");
   createProject(db, "pisco");
   importConversations(db, "pisco", "f", parseExportFile(ZIP).conversations.slice(0, 3), { notSelected: 0, parseErrors: 0 });
   const p = (db.prepare("SELECT id FROM projects").get() as any).id;
-  const r = searchProject(db, p, "Ainda temos carregamento indutivo?");
+  const r = searchProject(db, p, "Do we still have inductive charging?");
   assert.equal(r[0].kind, "user_decision");
-  assert.match(r[0].excerpt, /adiar o carregamento indutivo/);
+  assert.match(r[0].excerpt, /postpone inductive charging/);
   assert.equal(r[0].message_date, "2026-06-02T14:10:00.000Z");
-  const older = r.find((x) => x.conversation_title.includes("arquitetura"));
+  const older = r.find((x) => x.conversation_title.includes("power architecture"));
   assert.ok(older, "older proposal is still returned as context");
-  assert.equal(searchProject(db, p, "aviao").length, 0);
+  assert.equal(searchProject(db, p, "airplane").length, 0);
 });
 
 test("repository roots: longest match wins and nested dirs resolve", () => {
@@ -141,5 +141,26 @@ test("repository roots: longest match wins and nested dirs resolve", () => {
   assert.equal(projectForDir(db, path.join(dir, "a", "b"))?.project.name, "inner");
   assert.equal(projectForDir(db, dir)?.project.name, "outer");
   assert.equal(projectForDir(db, os.tmpdir()), undefined);
-  assert.throws(() => linkRoot(db, "inner", dir), /já está associada/);
+  assert.throws(() => linkRoot(db, "inner", dir), /already linked/);
+});
+
+test("Portuguese conversations are supported and accents are ignored", () => {
+  const dir = tmp();
+  const f = path.join(dir, "pt.json");
+  fs.writeFileSync(
+    f,
+    JSON.stringify({
+      format: "threadrelay-conversations",
+      conversations: [
+        { id: "pt-1", title: "Energia", messages: [{ role: "user", text: "Decidimos adiar o carregamento indutivo para a versão 2.", created_at: "2026-02-01T00:00:00Z" }] },
+      ],
+    })
+  );
+  const db = openDb(":memory:");
+  createProject(db, "pt");
+  importConversations(db, "pt", "pt.json", parseExportFile(f).conversations, { notSelected: 0, parseErrors: 0 });
+  const p = (db.prepare("SELECT id FROM projects").get() as any).id;
+  const r = searchProject(db, p, "Ainda temos carregamento indutívo? versao");
+  assert.equal(r.length, 1);
+  assert.equal(r[0].kind, "user_decision");
 });

@@ -49,11 +49,11 @@ export function parseExportFile(file: string): ParseResult {
     try {
       entries = unzipSync(new Uint8Array(buf), { filter: (f) => CONVERSATION_FILE.test(f.name) });
     } catch (e) {
-      throw new Error(`Não foi possível ler o ZIP (${(e as Error).message}). O ficheiro está completo?`);
+      throw new Error(`Could not read the ZIP (${(e as Error).message}). Is the file complete?`);
     }
     const names = Object.keys(entries).sort();
     if (names.length === 0) {
-      throw new Error("O ZIP não contém conversations.json. Use a exportação oficial do ChatGPT (Settings → Data controls → Export).");
+      throw new Error("The ZIP has no conversations.json. Use the official ChatGPT export (Settings → Data controls → Export data).");
     }
     for (const n of names) payloads.push(parseJson(strFromU8(entries[n]), n));
   } else {
@@ -78,14 +78,14 @@ function parseJson(text: string, name: string): unknown {
   try {
     return JSON.parse(text.replace(/^﻿/, ""));
   } catch (e) {
-    throw new Error(`JSON inválido em ${name}: ${(e as Error).message}`);
+    throw new Error(`Invalid JSON in ${name}: ${(e as Error).message}`);
   }
 }
 
 function collect(result: ParseResult, index: number, raw: unknown, fn: (raw: any) => ParsedConversation) {
   try {
     const conv = fn(raw);
-    if (conv.messages.length === 0) throw new Error("conversa sem mensagens de texto");
+    if (conv.messages.length === 0) throw new Error("conversation has no text messages");
     result.conversations.push(conv);
   } catch (e) {
     const title = raw && typeof raw === "object" && typeof (raw as any).title === "string" ? (raw as any).title : null;
@@ -124,7 +124,7 @@ function chatGptText(message: any): string | null {
 
 function parseChatGptConversation(conv: any): ParsedConversation {
   if (!conv || typeof conv !== "object" || typeof conv.mapping !== "object" || conv.mapping === null) {
-    throw new Error("formato não reconhecido (falta 'mapping')");
+    throw new Error("unrecognised format (missing 'mapping')");
   }
   const mapping: Record<string, any> = conv.mapping;
   const nodeIds = Object.keys(mapping);
@@ -138,10 +138,10 @@ function parseChatGptConversation(conv: any): ParsedConversation {
     leaves.sort((a, b) => (mapping[b]?.message?.create_time ?? 0) - (mapping[a]?.message?.create_time ?? 0));
     leaf = leaves[0];
     if (branching > 0) {
-      branchNote = `Sem current_node e com ${branching} ramificação(ões): é indexado o ramo mais recente. Confirme que é a sequência ativa.`;
+      branchNote = `No current_node and ${branching} branch point(s): the most recent branch is indexed. Check that it is the active one.`;
     }
   } else if (branching > 0) {
-    branchNote = `${branching} ramificação(ões) (edições/regenerações): só a sequência ativa é indexada.`;
+    branchNote = `${branching} branch point(s) (edits/regenerations): only the active branch is indexed.`;
   }
 
   const path: any[] = [];
@@ -171,7 +171,7 @@ function parseChatGptConversation(conv: any): ParsedConversation {
       text,
     });
   }
-  const title = typeof conv.title === "string" && conv.title.trim() ? conv.title.trim() : "(sem título)";
+  const title = typeof conv.title === "string" && conv.title.trim() ? conv.title.trim() : "(untitled)";
   return {
     origin: "chatgpt",
     externalId: convId ?? sha(`${title}|${createdAt}|${messages[0]?.text ?? ""}`),
@@ -196,7 +196,7 @@ function isThreadRelayJson(p: unknown): p is ThreadRelayJson {
 
 /** Simple format for notes or other tools: {format:"threadrelay-conversations", conversations:[{title, messages:[{role,text,created_at}]}]}. */
 function parseSimpleConversation(c: any): ParsedConversation {
-  if (!c || !Array.isArray(c.messages)) throw new Error("falta 'messages'");
+  if (!c || !Array.isArray(c.messages)) throw new Error("missing 'messages'");
   const messages: ParsedMessage[] = [];
   for (const m of c.messages) {
     const role = m?.role === "assistant" ? "assistant" : m?.role === "user" ? "user" : null;
@@ -206,7 +206,7 @@ function parseSimpleConversation(c: any): ParsedConversation {
     const id = typeof m.id === "string" && m.id ? m.id : null;
     messages.push({ externalId: id ?? sha(`${role}|${at}|${text}`), idIsDerived: !id, role, createdAt: at, text });
   }
-  const title = typeof c.title === "string" && c.title.trim() ? c.title.trim() : "(sem título)";
+  const title = typeof c.title === "string" && c.title.trim() ? c.title.trim() : "(untitled)";
   const createdAt = isoFromEpoch(c.created_at) ?? messages[0]?.createdAt ?? null;
   const id = typeof c.id === "string" && c.id ? c.id : null;
   return {
@@ -225,16 +225,16 @@ function parseSimpleConversation(c: any): ParsedConversation {
 /** Parse a selection like "1,3-5", "all" or "none" against 1-based candidate numbers. */
 export function parseSelection(spec: string, count: number): number[] {
   const s = spec.trim().toLowerCase();
-  if (s === "all" || s === "todas" || s === "*") return Array.from({ length: count }, (_, i) => i);
-  if (s === "" || s === "none" || s === "nenhuma") return [];
+  if (s === "all" || s === "*") return Array.from({ length: count }, (_, i) => i);
+  if (s === "" || s === "none") return [];
   const out = new Set<number>();
   for (const part of s.split(/[,\s]+/).filter(Boolean)) {
     const m = part.match(/^(\d+)(?:-(\d+))?$/);
-    if (!m) throw new Error(`Seleção inválida: "${part}"`);
+    if (!m) throw new Error(`Invalid selection: "${part}"`);
     const a = Number(m[1]);
     const b = m[2] ? Number(m[2]) : a;
     for (let i = Math.min(a, b); i <= Math.max(a, b); i++) {
-      if (i < 1 || i > count) throw new Error(`Número fora do intervalo: ${i} (1-${count})`);
+      if (i < 1 || i > count) throw new Error(`Number out of range: ${i} (1-${count})`);
       out.add(i - 1);
     }
   }

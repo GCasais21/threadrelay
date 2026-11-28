@@ -14,8 +14,8 @@ export interface Project {
 const NAME_RE = /^[a-z0-9][a-z0-9._-]{0,63}$/;
 
 export function createProject(db: DB, name: string): Project {
-  if (!NAME_RE.test(name)) throw new Error("Nome de projeto inválido: use minúsculas, números, '.', '_' ou '-' (ex.: pisco).");
-  if (getProject(db, name)) throw new Error(`O projeto "${name}" já existe.`);
+  if (!NAME_RE.test(name)) throw new Error("Invalid project name: use lowercase letters, digits, '.', '_' or '-' (e.g. pisco).");
+  if (getProject(db, name)) throw new Error(`Project "${name}" already exists.`);
   db.prepare("INSERT INTO projects(name, created_at) VALUES (?, ?)").run(name, nowIso());
   return getProject(db, name)!;
 }
@@ -26,7 +26,7 @@ export function getProject(db: DB, name: string): Project | undefined {
 
 export function requireProject(db: DB, name: string): Project {
   const p = getProject(db, name);
-  if (!p) throw new Error(`Projeto desconhecido: "${name}". Crie-o com: threadrelay project create ${name}`);
+  if (!p) throw new Error(`Unknown project: "${name}". Create it with: threadrelay project create ${name}`);
   return p;
 }
 
@@ -42,7 +42,7 @@ export function linkRoot(db: DB, projectName: string, dir: string): string {
     | undefined;
   if (existing) {
     if (existing.name === projectName) return root;
-    throw new Error(`Esta pasta já está associada ao projeto "${existing.name}". Use 'threadrelay project unlink' primeiro.`);
+    throw new Error(`This directory is already linked to project "${existing.name}". Run 'threadrelay project unlink' first.`);
   }
   db.prepare("INSERT INTO project_roots(project_id, root_path, display_path, added_at) VALUES (?, ?, ?, ?)").run(
     p.id,

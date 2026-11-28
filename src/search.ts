@@ -51,7 +51,7 @@ export function searchProject(db: DB, projectId: number, query: string, limit = 
   const rows = db
     .prepare(
       `SELECT ${SELECT_COLS}, bm25(messages_fts) AS score,
-              snippet(messages_fts, 0, '«', '»', '…', 40) AS snip
+              snippet(messages_fts, 0, '**', '**', '…', 40) AS snip
        FROM messages_fts JOIN messages m ON m.id = messages_fts.rowid JOIN sources s ON s.id = m.source_id
        WHERE messages_fts MATCH ? AND m.project_id = ? AND s.project_id = ? ${kindFilter}
        ORDER BY score LIMIT 60`
