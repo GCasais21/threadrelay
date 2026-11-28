@@ -11,8 +11,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const home = path.join(root, ".demo-home");
 const cliPath = path.join(root, "dist", "cli.mjs");
 const server = path.join(root, "dist", "mcp-server.mjs");
-const pisco = path.join(root, "examples", "repos", "pisco");
-const signbridge = path.join(root, "examples", "repos", "signbridge");
+const orchard = path.join(root, "examples", "repos", "orchard");
+const wayfinder = path.join(root, "examples", "repos", "wayfinder");
 const zip = path.join(root, "examples", "demo-export.zip");
 const node = [process.execPath, "--disable-warning=ExperimentalWarning"];
 
@@ -23,12 +23,12 @@ const cli = (...a) => {
   process.stdout.write(execFileSync(node[0], [node[1], cliPath, ...a], { env, encoding: "utf8" }));
 };
 
-cli("project", "create", "pisco", "--root", pisco);
-cli("project", "create", "signbridge", "--root", signbridge);
+cli("project", "create", "orchard", "--root", orchard);
+cli("project", "create", "wayfinder", "--root", wayfinder);
 cli("preview", zip);
-cli("import", zip, "--project", "pisco", "--select", "1-3");
-cli("import", zip, "--project", "signbridge", "--match", "SignBridge");
-cli("import", zip, "--project", "pisco", "--select", "1-3"); // re-import: nothing duplicated
+cli("import", zip, "--project", "orchard", "--select", "1-3");
+cli("import", zip, "--project", "wayfinder", "--match", "Wayfinder");
+cli("import", zip, "--project", "orchard", "--select", "1-3"); // re-import: nothing duplicated
 
 async function session(cwd) {
   const transport = new StdioClientTransport({ command: node[0], args: [node[1], server], cwd, env: { PATH: process.env.PATH ?? "", SystemRoot: process.env.SystemRoot ?? "", THREADRELAY_HOME: home }, stderr: "ignore" });
@@ -51,17 +51,17 @@ async function ask(c, label, name, args) {
   } else console.log(JSON.stringify(j, null, 2).replace(/^/gm, "   "));
 }
 
-console.log("\n=== Claude Code session opened in examples/repos/pisco ===");
-const p = await session(path.join(pisco, "firmware"));
-await ask(p, "Pisco: \"Do we still have inductive charging?\"", "search_project_history", { query: "Do we still have inductive charging?" });
-await ask(p, "Pisco tries to read SignBridge by name", "search_project_history", { project: "signbridge", query: "LGP gestures" });
-await ask(p, "Pisco searches a SignBridge-only term", "search_project_history", { query: "LGP" });
-console.log("\n   (firmware/power.c still calls bq51013b_init(): Claude should flag the mismatch with the 2026-06-02 decision.)");
+console.log("\n=== Claude Code session opened in examples/repos/orchard ===");
+const p = await session(path.join(orchard, "firmware"));
+await ask(p, "Orchard: \"Do we still have the LoRa radio?\"", "search_project_history", { query: "Do we still have the LoRa radio?" });
+await ask(p, "Orchard tries to read Wayfinder by name", "search_project_history", { project: "wayfinder", query: "trail regions" });
+await ask(p, "Orchard searches a Wayfinder-only term", "search_project_history", { query: "trail" });
+console.log("\n   (firmware/radio.c still calls sx1276_init(): Claude should flag the mismatch with the 2026-06-02 decision.)");
 
-console.log("\n=== Claude Code session opened in examples/repos/signbridge ===");
-const s = await session(signbridge);
-await ask(s, "SignBridge: \"Which LGP gestures already work offline?\"", "search_project_history", { query: "LGP gestures work offline airplane mode requirement" });
-await ask(s, "SignBridge: conflicting model decisions", "search_project_history", { query: "we decided to use gesture recognition" });
+console.log("\n=== Claude Code session opened in examples/repos/wayfinder ===");
+const s = await session(wayfinder);
+await ask(s, "Wayfinder: \"Which trail regions already work offline?\"", "search_project_history", { query: "trail regions work offline airplane mode requirement" });
+await ask(s, "Wayfinder: conflicting map renderer decisions", "search_project_history", { query: "we decided to use a map renderer" });
 await p.close();
 await s.close();
 console.log("\nDemo data lives in .demo-home/ (git-ignored). Delete it whenever you like.");

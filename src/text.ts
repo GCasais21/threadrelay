@@ -27,7 +27,7 @@ export function buildFtsQuery(input: string): string | null {
   const terms = new Set<string>();
   for (const t of tokens) {
     if (t.length < 2 || STOPWORDS.has(t)) continue;
-    // Light stemming so "charging" also matches "charger", and Portuguese "gestos" matches "gesto".
+    // Light stemming so "regions" also matches "region", and Portuguese "regiões" matches "região".
     const stem = t.length > 5 ? t.slice(0, Math.max(5, t.length - 2)) : t;
     terms.add(`"${stem}"*`);
   }

@@ -4,6 +4,11 @@ All notable changes to ThreadRelay are documented here. The format follows [Keep
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-11-28
+
+### Changed
+- The demo data, tests and documentation now use two neutral fictional projects, Orchard (an irrigation controller) and Wayfinder (an offline hiking-map app).
+
 ## [0.2.0] - 2026-11-28
 
 ### Added
@@ -26,6 +31,7 @@ All notable changes to ThreadRelay are documented here. The format follows [Keep
 - Evidence labels (user decision, requirement, statement, assistant suggestion, test claim), conflict notes and missing-evidence notes.
 - Fictional demo data, reproducible `npm run demo`, unit and MCP integration tests, CI on Windows, macOS and Linux.
 
-[Unreleased]: https://github.com/traceforge-lab/threadrelay/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/traceforge-lab/threadrelay/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/traceforge-lab/threadrelay/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/traceforge-lab/threadrelay/releases/tag/v0.2.0
 [0.1.0]: https://github.com/traceforge-lab/threadrelay/tree/d29dc9d379067b1f9d6b6dbf684884b68b013795

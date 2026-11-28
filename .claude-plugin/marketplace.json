@@ -3,13 +3,13 @@
   "owner": { "name": "TraceForge", "url": "https://github.com/traceforge-lab" },
   "metadata": {
     "description": "ThreadRelay: search the ChatGPT conversations you chose for a project, from inside Claude Code, with sources. Local-only.",
-    "version": "0.2.0"
+    "version": "0.2.1"
   },
   "plugins": [
     {
       "name": "threadrelay",
       "source": "./",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "description": "Recover past project decisions in Claude Code, with sources and optional Codex consultation.",
       "category": "productivity",
       "tags": ["memory", "decisions", "chatgpt", "mcp", "local-first"],

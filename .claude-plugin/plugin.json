@@ -1,6 +1,6 @@
 {
   "name": "threadrelay",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Recover past project decisions in Claude Code, with sources and optional Codex consultation.",
   "author": { "name": "TraceForge", "url": "https://github.com/traceforge-lab" },
   "homepage": "https://github.com/traceforge-lab/threadrelay#readme",

@@ -1,21 +1,21 @@
 [
   {
-    "title": "Pisco — power architecture",
+    "title": "Orchard — radio architecture",
     "create_time": 1773136800,
     "update_time": 1773137160,
     "mapping": {
-      "6a1f0c2e-0001-4d6e-9c11-pisco0000001-root": {
-        "id": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-root",
+      "6a1f0c2e-0001-4d6e-9c11-orchard00001-root": {
+        "id": "6a1f0c2e-0001-4d6e-9c11-orchard00001-root",
         "message": null,
         "parent": null,
         "children": [
-          "6a1f0c2e-0001-4d6e-9c11-pisco0000001-sys"
+          "6a1f0c2e-0001-4d6e-9c11-orchard00001-sys"
         ]
       },
-      "6a1f0c2e-0001-4d6e-9c11-pisco0000001-sys": {
-        "id": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-sys",
+      "6a1f0c2e-0001-4d6e-9c11-orchard00001-sys": {
+        "id": "6a1f0c2e-0001-4d6e-9c11-orchard00001-sys",
         "message": {
-          "id": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-sys",
+          "id": "6a1f0c2e-0001-4d6e-9c11-orchard00001-sys",
           "author": {
             "role": "system"
           },
@@ -30,15 +30,15 @@
             "is_visually_hidden_from_conversation": true
           }
         },
-        "parent": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-root",
+        "parent": "6a1f0c2e-0001-4d6e-9c11-orchard00001-root",
         "children": [
-          "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m1"
+          "6a1f0c2e-0001-4d6e-9c11-orchard00001-m1"
         ]
       },
-      "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m1": {
-        "id": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m1",
+      "6a1f0c2e-0001-4d6e-9c11-orchard00001-m1": {
+        "id": "6a1f0c2e-0001-4d6e-9c11-orchard00001-m1",
         "message": {
-          "id": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m1",
+          "id": "6a1f0c2e-0001-4d6e-9c11-orchard00001-m1",
           "author": {
             "role": "user",
             "name": null,
@@ -49,21 +49,21 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "For Pisco (the portable weather station), which charging options are worth considering?"
+              "For Orchard (the solar irrigation controller), which connectivity options are worth considering?"
             ]
           },
           "status": "finished_successfully",
           "metadata": {}
         },
-        "parent": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-sys",
+        "parent": "6a1f0c2e-0001-4d6e-9c11-orchard00001-sys",
         "children": [
-          "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m2"
+          "6a1f0c2e-0001-4d6e-9c11-orchard00001-m2"
         ]
       },
-      "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m2": {
-        "id": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m2",
+      "6a1f0c2e-0001-4d6e-9c11-orchard00001-m2": {
+        "id": "6a1f0c2e-0001-4d6e-9c11-orchard00001-m2",
         "message": {
-          "id": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m2",
+          "id": "6a1f0c2e-0001-4d6e-9c11-orchard00001-m2",
           "author": {
             "role": "assistant",
             "name": null,
@@ -74,21 +74,21 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "I suggest two routes: USB-C with an MCP73831 linear charger, and Qi inductive charging with a BQ51013B receiver feeding the same 1200 mAh LiPo battery. The inductive module makes IP65 sealing easier because there is no exposed port."
+              "I suggest two routes: Wi-Fi on the ESP32 itself, plus an SX1276 LoRa radio module for fields that are out of Wi-Fi range. LoRa reaches several kilometres at very low power."
             ]
           },
           "status": "finished_successfully",
           "metadata": {}
         },
-        "parent": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m1",
+        "parent": "6a1f0c2e-0001-4d6e-9c11-orchard00001-m1",
         "children": [
-          "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m3"
+          "6a1f0c2e-0001-4d6e-9c11-orchard00001-m3"
         ]
       },
-      "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m3": {
-        "id": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m3",
+      "6a1f0c2e-0001-4d6e-9c11-orchard00001-m3": {
+        "id": "6a1f0c2e-0001-4d6e-9c11-orchard00001-m3",
         "message": {
-          "id": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m3",
+          "id": "6a1f0c2e-0001-4d6e-9c11-orchard00001-m3",
           "author": {
             "role": "user",
             "name": null,
@@ -99,21 +99,21 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "I like the inductive idea because of the sealing. Let's consider the inductive module for the first prototype."
+              "I like LoRa for the remote fields. Let's consider the LoRa module for the first prototype."
             ]
           },
           "status": "finished_successfully",
           "metadata": {}
         },
-        "parent": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m2",
+        "parent": "6a1f0c2e-0001-4d6e-9c11-orchard00001-m2",
         "children": [
-          "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m4"
+          "6a1f0c2e-0001-4d6e-9c11-orchard00001-m4"
         ]
       },
-      "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m4": {
-        "id": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m4",
+      "6a1f0c2e-0001-4d6e-9c11-orchard00001-m4": {
+        "id": "6a1f0c2e-0001-4d6e-9c11-orchard00001-m4",
         "message": {
-          "id": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m4",
+          "id": "6a1f0c2e-0001-4d6e-9c11-orchard00001-m4",
           "author": {
             "role": "assistant",
             "name": null,
@@ -124,38 +124,38 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "In that case the firmware should read the BQ51013B CHG pin on GPIO 14 to show the charging state."
+              "In that case the firmware should initialise the SX1276 over SPI and use GPIO 14 for its DIO0 interrupt."
             ]
           },
           "status": "finished_successfully",
           "metadata": {}
         },
-        "parent": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m3",
+        "parent": "6a1f0c2e-0001-4d6e-9c11-orchard00001-m3",
         "children": []
       }
     },
     "moderation_results": [],
-    "current_node": "6a1f0c2e-0001-4d6e-9c11-pisco0000001-m4",
-    "conversation_id": "6a1f0c2e-0001-4d6e-9c11-pisco0000001",
-    "id": "6a1f0c2e-0001-4d6e-9c11-pisco0000001"
+    "current_node": "6a1f0c2e-0001-4d6e-9c11-orchard00001-m4",
+    "conversation_id": "6a1f0c2e-0001-4d6e-9c11-orchard00001",
+    "id": "6a1f0c2e-0001-4d6e-9c11-orchard00001"
   },
   {
-    "title": "Pisco — v1 BOM review",
+    "title": "Orchard — v1 BOM review",
     "create_time": 1780408800,
     "update_time": 1780409460,
     "mapping": {
-      "6a1f0c2e-0002-4d6e-9c11-pisco0000002-root": {
-        "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-root",
+      "6a1f0c2e-0002-4d6e-9c11-orchard00002-root": {
+        "id": "6a1f0c2e-0002-4d6e-9c11-orchard00002-root",
         "message": null,
         "parent": null,
         "children": [
-          "6a1f0c2e-0002-4d6e-9c11-pisco0000002-sys"
+          "6a1f0c2e-0002-4d6e-9c11-orchard00002-sys"
         ]
       },
-      "6a1f0c2e-0002-4d6e-9c11-pisco0000002-sys": {
-        "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-sys",
+      "6a1f0c2e-0002-4d6e-9c11-orchard00002-sys": {
+        "id": "6a1f0c2e-0002-4d6e-9c11-orchard00002-sys",
         "message": {
-          "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-sys",
+          "id": "6a1f0c2e-0002-4d6e-9c11-orchard00002-sys",
           "author": {
             "role": "system"
           },
@@ -170,15 +170,15 @@
             "is_visually_hidden_from_conversation": true
           }
         },
-        "parent": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-root",
+        "parent": "6a1f0c2e-0002-4d6e-9c11-orchard00002-root",
         "children": [
-          "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m1"
+          "6a1f0c2e-0002-4d6e-9c11-orchard00002-m1"
         ]
       },
-      "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m1": {
-        "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m1",
+      "6a1f0c2e-0002-4d6e-9c11-orchard00002-m1": {
+        "id": "6a1f0c2e-0002-4d6e-9c11-orchard00002-m1",
         "message": {
-          "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m1",
+          "id": "6a1f0c2e-0002-4d6e-9c11-orchard00002-m1",
           "author": {
             "role": "user",
             "name": null,
@@ -189,21 +189,21 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "We are closing the Pisco v1 BOM. The cost is above budget."
+              "We are closing the Orchard v1 BOM. The cost is above budget."
             ]
           },
           "status": "finished_successfully",
           "metadata": {}
         },
-        "parent": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-sys",
+        "parent": "6a1f0c2e-0002-4d6e-9c11-orchard00002-sys",
         "children": [
-          "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m2"
+          "6a1f0c2e-0002-4d6e-9c11-orchard00002-m2"
         ]
       },
-      "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m2": {
-        "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m2",
+      "6a1f0c2e-0002-4d6e-9c11-orchard00002-m2": {
+        "id": "6a1f0c2e-0002-4d6e-9c11-orchard00002-m2",
         "message": {
-          "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m2",
+          "id": "6a1f0c2e-0002-4d6e-9c11-orchard00002-m2",
           "author": {
             "role": "assistant",
             "name": null,
@@ -214,22 +214,22 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "The most expensive items are the BQ51013B Qi receiver with its coil, and the particulate sensor."
+              "The most expensive items are the SX1276 LoRa module with its antenna, and the soil EC sensor."
             ]
           },
           "status": "finished_successfully",
           "metadata": {}
         },
-        "parent": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m1",
+        "parent": "6a1f0c2e-0002-4d6e-9c11-orchard00002-m1",
         "children": [
-          "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m3",
-          "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m5"
+          "6a1f0c2e-0002-4d6e-9c11-orchard00002-m3",
+          "6a1f0c2e-0002-4d6e-9c11-orchard00002-m5"
         ]
       },
-      "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m3": {
-        "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m3",
+      "6a1f0c2e-0002-4d6e-9c11-orchard00002-m3": {
+        "id": "6a1f0c2e-0002-4d6e-9c11-orchard00002-m3",
         "message": {
-          "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m3",
+          "id": "6a1f0c2e-0002-4d6e-9c11-orchard00002-m3",
           "author": {
             "role": "user",
             "name": null,
@@ -240,21 +240,21 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "We decided to keep inductive charging in v1 and cut the particulate sensor instead."
+              "We decided to keep the LoRa radio in v1 and cut the soil EC sensor instead."
             ]
           },
           "status": "finished_successfully",
           "metadata": {}
         },
-        "parent": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m2",
+        "parent": "6a1f0c2e-0002-4d6e-9c11-orchard00002-m2",
         "children": [
-          "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m4"
+          "6a1f0c2e-0002-4d6e-9c11-orchard00002-m4"
         ]
       },
-      "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m4": {
-        "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m4",
+      "6a1f0c2e-0002-4d6e-9c11-orchard00002-m4": {
+        "id": "6a1f0c2e-0002-4d6e-9c11-orchard00002-m4",
         "message": {
-          "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m4",
+          "id": "6a1f0c2e-0002-4d6e-9c11-orchard00002-m4",
           "author": {
             "role": "assistant",
             "name": null,
@@ -265,19 +265,19 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "OK, we keep the BQ51013B and remove the particulate sensor."
+              "OK, we keep the SX1276 and remove the soil EC sensor."
             ]
           },
           "status": "finished_successfully",
           "metadata": {}
         },
-        "parent": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m3",
+        "parent": "6a1f0c2e-0002-4d6e-9c11-orchard00002-m3",
         "children": []
       },
-      "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m5": {
-        "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m5",
+      "6a1f0c2e-0002-4d6e-9c11-orchard00002-m5": {
+        "id": "6a1f0c2e-0002-4d6e-9c11-orchard00002-m5",
         "message": {
-          "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m5",
+          "id": "6a1f0c2e-0002-4d6e-9c11-orchard00002-m5",
           "author": {
             "role": "user",
             "name": null,
@@ -288,21 +288,21 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "We decided to postpone inductive charging to v2. v1 ships with USB-C only, using the MCP73831. GPIO 14 is freed for the reset button."
+              "We decided to postpone the LoRa radio to v2. v1 ships with Wi-Fi only, on the ESP32. GPIO 14 is freed for the reset button."
             ]
           },
           "status": "finished_successfully",
           "metadata": {}
         },
-        "parent": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m2",
+        "parent": "6a1f0c2e-0002-4d6e-9c11-orchard00002-m2",
         "children": [
-          "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m6"
+          "6a1f0c2e-0002-4d6e-9c11-orchard00002-m6"
         ]
       },
-      "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m6": {
-        "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m6",
+      "6a1f0c2e-0002-4d6e-9c11-orchard00002-m6": {
+        "id": "6a1f0c2e-0002-4d6e-9c11-orchard00002-m6",
         "message": {
-          "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m6",
+          "id": "6a1f0c2e-0002-4d6e-9c11-orchard00002-m6",
           "author": {
             "role": "assistant",
             "name": null,
@@ -313,38 +313,38 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "Understood. I will treat v1 as having no BQ51013B; sealing the USB-C port now needs a silicone cap."
+              "Understood. I will treat v1 as having no SX1276; fields out of Wi-Fi range will need a repeater for now."
             ]
           },
           "status": "finished_successfully",
           "metadata": {}
         },
-        "parent": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m5",
+        "parent": "6a1f0c2e-0002-4d6e-9c11-orchard00002-m5",
         "children": []
       }
     },
     "moderation_results": [],
-    "current_node": "6a1f0c2e-0002-4d6e-9c11-pisco0000002-m6",
-    "conversation_id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002",
-    "id": "6a1f0c2e-0002-4d6e-9c11-pisco0000002"
+    "current_node": "6a1f0c2e-0002-4d6e-9c11-orchard00002-m6",
+    "conversation_id": "6a1f0c2e-0002-4d6e-9c11-orchard00002",
+    "id": "6a1f0c2e-0002-4d6e-9c11-orchard00002"
   },
   {
-    "title": "Pisco — sensor firmware",
+    "title": "Orchard — sensor firmware",
     "create_time": 1782896400,
     "update_time": 1782896580,
     "mapping": {
-      "6a1f0c2e-0003-4d6e-9c11-pisco0000003-root": {
-        "id": "6a1f0c2e-0003-4d6e-9c11-pisco0000003-root",
+      "6a1f0c2e-0003-4d6e-9c11-orchard00003-root": {
+        "id": "6a1f0c2e-0003-4d6e-9c11-orchard00003-root",
         "message": null,
         "parent": null,
         "children": [
-          "6a1f0c2e-0003-4d6e-9c11-pisco0000003-sys"
+          "6a1f0c2e-0003-4d6e-9c11-orchard00003-sys"
         ]
       },
-      "6a1f0c2e-0003-4d6e-9c11-pisco0000003-sys": {
-        "id": "6a1f0c2e-0003-4d6e-9c11-pisco0000003-sys",
+      "6a1f0c2e-0003-4d6e-9c11-orchard00003-sys": {
+        "id": "6a1f0c2e-0003-4d6e-9c11-orchard00003-sys",
         "message": {
-          "id": "6a1f0c2e-0003-4d6e-9c11-pisco0000003-sys",
+          "id": "6a1f0c2e-0003-4d6e-9c11-orchard00003-sys",
           "author": {
             "role": "system"
           },
@@ -359,15 +359,15 @@
             "is_visually_hidden_from_conversation": true
           }
         },
-        "parent": "6a1f0c2e-0003-4d6e-9c11-pisco0000003-root",
+        "parent": "6a1f0c2e-0003-4d6e-9c11-orchard00003-root",
         "children": [
-          "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m1"
+          "6a1f0c2e-0003-4d6e-9c11-orchard00003-m1"
         ]
       },
-      "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m1": {
-        "id": "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m1",
+      "6a1f0c2e-0003-4d6e-9c11-orchard00003-m1": {
+        "id": "6a1f0c2e-0003-4d6e-9c11-orchard00003-m1",
         "message": {
-          "id": "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m1",
+          "id": "6a1f0c2e-0003-4d6e-9c11-orchard00003-m1",
           "author": {
             "role": "user",
             "name": null,
@@ -378,21 +378,21 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "What sampling interval should Pisco use for the BME280?"
+              "What sampling interval should Orchard use for the soil moisture probe?"
             ]
           },
           "status": "finished_successfully",
           "metadata": {}
         },
-        "parent": "6a1f0c2e-0003-4d6e-9c11-pisco0000003-sys",
+        "parent": "6a1f0c2e-0003-4d6e-9c11-orchard00003-sys",
         "children": [
-          "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m2"
+          "6a1f0c2e-0003-4d6e-9c11-orchard00003-m2"
         ]
       },
-      "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m2": {
-        "id": "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m2",
+      "6a1f0c2e-0003-4d6e-9c11-orchard00003-m2": {
+        "id": "6a1f0c2e-0003-4d6e-9c11-orchard00003-m2",
         "message": {
-          "id": "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m2",
+          "id": "6a1f0c2e-0003-4d6e-9c11-orchard00003-m2",
           "author": {
             "role": "assistant",
             "name": null,
@@ -403,21 +403,21 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "One reading every 60 s in forced mode keeps the average current below 10 µA. I checked the maths, but you should measure it with the PPK2."
+              "One reading every 10 minutes with deep sleep in between keeps the average current below 50 µA. I checked the maths, but you should measure it on the bench."
             ]
           },
           "status": "finished_successfully",
           "metadata": {}
         },
-        "parent": "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m1",
+        "parent": "6a1f0c2e-0003-4d6e-9c11-orchard00003-m1",
         "children": [
-          "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m3"
+          "6a1f0c2e-0003-4d6e-9c11-orchard00003-m3"
         ]
       },
-      "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m3": {
-        "id": "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m3",
+      "6a1f0c2e-0003-4d6e-9c11-orchard00003-m3": {
+        "id": "6a1f0c2e-0003-4d6e-9c11-orchard00003-m3",
         "message": {
-          "id": "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m3",
+          "id": "6a1f0c2e-0003-4d6e-9c11-orchard00003-m3",
           "author": {
             "role": "user",
             "name": null,
@@ -428,20 +428,20 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "Decision: sample every 60 s in forced mode."
+              "Decision: sample every 10 minutes and deep-sleep in between."
             ]
           },
           "status": "finished_successfully",
           "metadata": {}
         },
-        "parent": "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m2",
+        "parent": "6a1f0c2e-0003-4d6e-9c11-orchard00003-m2",
         "children": []
       }
     },
     "moderation_results": [],
-    "current_node": "6a1f0c2e-0003-4d6e-9c11-pisco0000003-m3",
-    "conversation_id": "6a1f0c2e-0003-4d6e-9c11-pisco0000003",
-    "id": "6a1f0c2e-0003-4d6e-9c11-pisco0000003"
+    "current_node": "6a1f0c2e-0003-4d6e-9c11-orchard00003-m3",
+    "conversation_id": "6a1f0c2e-0003-4d6e-9c11-orchard00003",
+    "id": "6a1f0c2e-0003-4d6e-9c11-orchard00003"
   },
   {
     "title": "Weeknight pasta recipe",
@@ -534,22 +534,22 @@
     "id": "6a1f0c2e-0004-4d6e-9c11-personal00004"
   },
   {
-    "title": "SignBridge — offline LGP requirements",
+    "title": "Wayfinder — offline map requirements",
     "create_time": 1776268800,
     "update_time": 1776269100,
     "mapping": {
-      "6a1f0c2e-0005-4d6e-9c11-signbridge05-root": {
-        "id": "6a1f0c2e-0005-4d6e-9c11-signbridge05-root",
+      "6a1f0c2e-0005-4d6e-9c11-wayfinder005-root": {
+        "id": "6a1f0c2e-0005-4d6e-9c11-wayfinder005-root",
         "message": null,
         "parent": null,
         "children": [
-          "6a1f0c2e-0005-4d6e-9c11-signbridge05-sys"
+          "6a1f0c2e-0005-4d6e-9c11-wayfinder005-sys"
         ]
       },
-      "6a1f0c2e-0005-4d6e-9c11-signbridge05-sys": {
-        "id": "6a1f0c2e-0005-4d6e-9c11-signbridge05-sys",
+      "6a1f0c2e-0005-4d6e-9c11-wayfinder005-sys": {
+        "id": "6a1f0c2e-0005-4d6e-9c11-wayfinder005-sys",
         "message": {
-          "id": "6a1f0c2e-0005-4d6e-9c11-signbridge05-sys",
+          "id": "6a1f0c2e-0005-4d6e-9c11-wayfinder005-sys",
           "author": {
             "role": "system"
           },
@@ -564,15 +564,15 @@
             "is_visually_hidden_from_conversation": true
           }
         },
-        "parent": "6a1f0c2e-0005-4d6e-9c11-signbridge05-root",
+        "parent": "6a1f0c2e-0005-4d6e-9c11-wayfinder005-root",
         "children": [
-          "6a1f0c2e-0005-4d6e-9c11-signbridge05-m1"
+          "6a1f0c2e-0005-4d6e-9c11-wayfinder005-m1"
         ]
       },
-      "6a1f0c2e-0005-4d6e-9c11-signbridge05-m1": {
-        "id": "6a1f0c2e-0005-4d6e-9c11-signbridge05-m1",
+      "6a1f0c2e-0005-4d6e-9c11-wayfinder005-m1": {
+        "id": "6a1f0c2e-0005-4d6e-9c11-wayfinder005-m1",
         "message": {
-          "id": "6a1f0c2e-0005-4d6e-9c11-signbridge05-m1",
+          "id": "6a1f0c2e-0005-4d6e-9c11-wayfinder005-m1",
           "author": {
             "role": "user",
             "name": null,
@@ -583,21 +583,21 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "Requirement for SignBridge: offline mode must recognise at least 40 LGP (Portuguese Sign Language) gestures, including the full alphabet."
+              "Requirement for Wayfinder: offline mode must cover at least 40 trail regions, including every national park in the catalogue."
             ]
           },
           "status": "finished_successfully",
           "metadata": {}
         },
-        "parent": "6a1f0c2e-0005-4d6e-9c11-signbridge05-sys",
+        "parent": "6a1f0c2e-0005-4d6e-9c11-wayfinder005-sys",
         "children": [
-          "6a1f0c2e-0005-4d6e-9c11-signbridge05-m2"
+          "6a1f0c2e-0005-4d6e-9c11-wayfinder005-m2"
         ]
       },
-      "6a1f0c2e-0005-4d6e-9c11-signbridge05-m2": {
-        "id": "6a1f0c2e-0005-4d6e-9c11-signbridge05-m2",
+      "6a1f0c2e-0005-4d6e-9c11-wayfinder005-m2": {
+        "id": "6a1f0c2e-0005-4d6e-9c11-wayfinder005-m2",
         "message": {
-          "id": "6a1f0c2e-0005-4d6e-9c11-signbridge05-m2",
+          "id": "6a1f0c2e-0005-4d6e-9c11-wayfinder005-m2",
           "author": {
             "role": "assistant",
             "name": null,
@@ -608,21 +608,21 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "For that, the TFLite model has to ship inside the APK under app/src/main/assets/models, with the labels in gestures.json."
+              "For that, the map tiles have to ship inside the APK under app/src/main/assets/tiles, with the list of regions in regions.json."
             ]
           },
           "status": "finished_successfully",
           "metadata": {}
         },
-        "parent": "6a1f0c2e-0005-4d6e-9c11-signbridge05-m1",
+        "parent": "6a1f0c2e-0005-4d6e-9c11-wayfinder005-m1",
         "children": [
-          "6a1f0c2e-0005-4d6e-9c11-signbridge05-m3"
+          "6a1f0c2e-0005-4d6e-9c11-wayfinder005-m3"
         ]
       },
-      "6a1f0c2e-0005-4d6e-9c11-signbridge05-m3": {
-        "id": "6a1f0c2e-0005-4d6e-9c11-signbridge05-m3",
+      "6a1f0c2e-0005-4d6e-9c11-wayfinder005-m3": {
+        "id": "6a1f0c2e-0005-4d6e-9c11-wayfinder005-m3",
         "message": {
-          "id": "6a1f0c2e-0005-4d6e-9c11-signbridge05-m3",
+          "id": "6a1f0c2e-0005-4d6e-9c11-wayfinder005-m3",
           "author": {
             "role": "user",
             "name": null,
@@ -633,38 +633,38 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "We decided to use TensorFlow Lite for the gesture recognition model."
+              "We decided to use MapLibre for the map renderer."
             ]
           },
           "status": "finished_successfully",
           "metadata": {}
         },
-        "parent": "6a1f0c2e-0005-4d6e-9c11-signbridge05-m2",
+        "parent": "6a1f0c2e-0005-4d6e-9c11-wayfinder005-m2",
         "children": []
       }
     },
     "moderation_results": [],
-    "current_node": "6a1f0c2e-0005-4d6e-9c11-signbridge05-m3",
-    "conversation_id": "6a1f0c2e-0005-4d6e-9c11-signbridge05",
-    "id": "6a1f0c2e-0005-4d6e-9c11-signbridge05"
+    "current_node": "6a1f0c2e-0005-4d6e-9c11-wayfinder005-m3",
+    "conversation_id": "6a1f0c2e-0005-4d6e-9c11-wayfinder005",
+    "id": "6a1f0c2e-0005-4d6e-9c11-wayfinder005"
   },
   {
-    "title": "SignBridge — airplane-mode tests",
+    "title": "Wayfinder — airplane-mode tests",
     "create_time": 1784545200,
     "update_time": 1784545800,
     "mapping": {
-      "6a1f0c2e-0006-4d6e-9c11-signbridge06-root": {
-        "id": "6a1f0c2e-0006-4d6e-9c11-signbridge06-root",
+      "6a1f0c2e-0006-4d6e-9c11-wayfinder006-root": {
+        "id": "6a1f0c2e-0006-4d6e-9c11-wayfinder006-root",
         "message": null,
         "parent": null,
         "children": [
-          "6a1f0c2e-0006-4d6e-9c11-signbridge06-sys"
+          "6a1f0c2e-0006-4d6e-9c11-wayfinder006-sys"
         ]
       },
-      "6a1f0c2e-0006-4d6e-9c11-signbridge06-sys": {
-        "id": "6a1f0c2e-0006-4d6e-9c11-signbridge06-sys",
+      "6a1f0c2e-0006-4d6e-9c11-wayfinder006-sys": {
+        "id": "6a1f0c2e-0006-4d6e-9c11-wayfinder006-sys",
         "message": {
-          "id": "6a1f0c2e-0006-4d6e-9c11-signbridge06-sys",
+          "id": "6a1f0c2e-0006-4d6e-9c11-wayfinder006-sys",
           "author": {
             "role": "system"
           },
@@ -679,15 +679,15 @@
             "is_visually_hidden_from_conversation": true
           }
         },
-        "parent": "6a1f0c2e-0006-4d6e-9c11-signbridge06-root",
+        "parent": "6a1f0c2e-0006-4d6e-9c11-wayfinder006-root",
         "children": [
-          "6a1f0c2e-0006-4d6e-9c11-signbridge06-m1"
+          "6a1f0c2e-0006-4d6e-9c11-wayfinder006-m1"
         ]
       },
-      "6a1f0c2e-0006-4d6e-9c11-signbridge06-m1": {
-        "id": "6a1f0c2e-0006-4d6e-9c11-signbridge06-m1",
+      "6a1f0c2e-0006-4d6e-9c11-wayfinder006-m1": {
+        "id": "6a1f0c2e-0006-4d6e-9c11-wayfinder006-m1",
         "message": {
-          "id": "6a1f0c2e-0006-4d6e-9c11-signbridge06-m1",
+          "id": "6a1f0c2e-0006-4d6e-9c11-wayfinder006-m1",
           "author": {
             "role": "user",
             "name": null,
@@ -698,21 +698,21 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "I tested build 0.4.2 in airplane mode: HELLO, THANK YOU, YES, NO and the letters A to J work offline. The other gestures fail without a network."
+              "I tested build 0.4.2 in airplane mode: trail regions R01 to R14 load offline. The other regions fail without a network."
             ]
           },
           "status": "finished_successfully",
           "metadata": {}
         },
-        "parent": "6a1f0c2e-0006-4d6e-9c11-signbridge06-sys",
+        "parent": "6a1f0c2e-0006-4d6e-9c11-wayfinder006-sys",
         "children": [
-          "6a1f0c2e-0006-4d6e-9c11-signbridge06-m2"
+          "6a1f0c2e-0006-4d6e-9c11-wayfinder006-m2"
         ]
       },
-      "6a1f0c2e-0006-4d6e-9c11-signbridge06-m2": {
-        "id": "6a1f0c2e-0006-4d6e-9c11-signbridge06-m2",
+      "6a1f0c2e-0006-4d6e-9c11-wayfinder006-m2": {
+        "id": "6a1f0c2e-0006-4d6e-9c11-wayfinder006-m2",
         "message": {
-          "id": "6a1f0c2e-0006-4d6e-9c11-signbridge06-m2",
+          "id": "6a1f0c2e-0006-4d6e-9c11-wayfinder006-m2",
           "author": {
             "role": "assistant",
             "name": null,
@@ -723,21 +723,21 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "That suggests only some labels are bundled in the APK and the rest are downloaded. It is worth checking what assets/gestures.json contains."
+              "That suggests only some regions are bundled in the APK and the rest are downloaded. It is worth checking what assets/regions.json contains."
             ]
           },
           "status": "finished_successfully",
           "metadata": {}
         },
-        "parent": "6a1f0c2e-0006-4d6e-9c11-signbridge06-m1",
+        "parent": "6a1f0c2e-0006-4d6e-9c11-wayfinder006-m1",
         "children": [
-          "6a1f0c2e-0006-4d6e-9c11-signbridge06-m3"
+          "6a1f0c2e-0006-4d6e-9c11-wayfinder006-m3"
         ]
       },
-      "6a1f0c2e-0006-4d6e-9c11-signbridge06-m3": {
-        "id": "6a1f0c2e-0006-4d6e-9c11-signbridge06-m3",
+      "6a1f0c2e-0006-4d6e-9c11-wayfinder006-m3": {
+        "id": "6a1f0c2e-0006-4d6e-9c11-wayfinder006-m3",
         "message": {
-          "id": "6a1f0c2e-0006-4d6e-9c11-signbridge06-m3",
+          "id": "6a1f0c2e-0006-4d6e-9c11-wayfinder006-m3",
           "author": {
             "role": "user",
             "name": null,
@@ -748,19 +748,19 @@
           "content": {
             "content_type": "text",
             "parts": [
-              "We'll use MediaPipe Tasks for gesture recognition from 0.5 onwards."
+              "We'll use the Mapbox SDK for map rendering from 0.5 onwards."
             ]
           },
           "status": "finished_successfully",
           "metadata": {}
         },
-        "parent": "6a1f0c2e-0006-4d6e-9c11-signbridge06-m2",
+        "parent": "6a1f0c2e-0006-4d6e-9c11-wayfinder006-m2",
         "children": []
       }
     },
     "moderation_results": [],
-    "current_node": "6a1f0c2e-0006-4d6e-9c11-signbridge06-m3",
-    "conversation_id": "6a1f0c2e-0006-4d6e-9c11-signbridge06",
-    "id": "6a1f0c2e-0006-4d6e-9c11-signbridge06"
+    "current_node": "6a1f0c2e-0006-4d6e-9c11-wayfinder006-m3",
+    "conversation_id": "6a1f0c2e-0006-4d6e-9c11-wayfinder006",
+    "id": "6a1f0c2e-0006-4d6e-9c11-wayfinder006"
   }
 ]
