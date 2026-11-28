@@ -1,16 +1,17 @@
-<p align="center"><img src=".claude-plugin/icon.png" width="128" alt="ThreadRelay icon"></p>
-
-<h1 align="center">ThreadRelay</h1>
-
-<p align="center">Recover past project decisions in Claude Code, with sources and optional Codex consultation.</p>
+<!-- traceforge:header:start -->
+<p align="center"><img src=".github/assets/banner.svg" alt="ThreadRelay: Recover past project decisions in Claude Code from the conversations you choose, with sources. Local-only." width="100%"></p>
 
 <p align="center">
   <a href="https://github.com/traceforge-lab/threadrelay/actions/workflows/ci.yml"><img src="https://github.com/traceforge-lab/threadrelay/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/traceforge-lab/threadrelay/releases"><img src="https://img.shields.io/github/v/release/traceforge-lab/threadrelay?include_prereleases" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License: GPL-3.0"></a>
-  <img src="https://img.shields.io/badge/node-%E2%89%A522.13-339933" alt="Node.js 22.13 or later">
+  <img src="https://img.shields.io/badge/Node.js-22.13%2B-339933?logo=nodedotjs&logoColor=white" alt="Node.js 22.13+">
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Claude%20Code-plugin-D97757?logo=claude&logoColor=white" alt="Claude Code plugin"></a>
+  <a href="https://github.com/traceforge-lab/threadrelay/releases"><img src="https://img.shields.io/github/v/release/traceforge-lab/threadrelay?include_prereleases" alt="Release"></a>
   <img src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey" alt="Platforms">
 </p>
+
+<p align="center"><a href="#example-impact">Example impact</a> · <a href="#quick-start">Quick start</a> · <a href="#how-it-works">How it works</a> · <a href="#requirements">Requirements</a> · <a href="#detailed-install-windows">Detailed install</a> · <a href="#set-up-a-project">Set up a project</a> · <a href="#support">Support</a></p>
+<!-- traceforge:header:end -->
 
 ## At a glance
 
@@ -280,6 +281,33 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, tests and the release process,
 ## Roadmap
 
 Importing Markdown notes the user picks; selective sync from Notion; incremental source updates; other MCP clients; a decision log that records the date, the source and the decision it replaces; embeddings as an optional ranking layer. Every addition keeps per-project selection and traceable sources.
+
+<!-- traceforge:footer:start -->
+
+## Support
+
+Questions, bugs and ideas are welcome in English or Portuguese.
+
+- 🐞 [Report a bug or request a feature](https://github.com/traceforge-lab/threadrelay/issues/new/choose)
+- 🤝 [Contributing guide](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md)
+- 🔒 [Security policy](SECURITY.md). Report vulnerabilities privately; never in a public issue.
+
+## More from TraceForge Lab
+
+| Project | What it does |
+| --- | --- |
+| [**ProofGate**](https://github.com/traceforge-lab/proof-gate) | Stops Claude Code from claiming tests pass or a bug is fixed unless a check ran after the last edit and succeeded. |
+| [**VerifyStamp**](https://github.com/traceforge-lab/verify-stamp) | Shows which verification results still apply to the code in your Git worktree, and marks the rest stale. |
+| [**SourceLedger**](https://github.com/traceforge-lab/source-ledger) | Keeps each claim tied to its source file, page and excerpt, and lists the claims to review when a source changes. |
+| [**KeyboardRoutes**](https://github.com/traceforge-lab/keyboard-routes) | Replays keyboard-only routes through menus, dialogs and forms, and keeps the focus trail that reproduces each regression. |
+| [**LocaleFrame**](https://github.com/traceforge-lab/locale-frame) | Finds translated text that is clipped or overflows on screen and traces it back to its translation key. |
+
+→ [All TraceForge Lab projects](https://github.com/traceforge-lab)
+
+---
+
+<p align="center"><sub>Maintained by <a href="https://github.com/traceforge-lab">TraceForge Lab</a> · ThreadRelay</sub></p>
+<!-- traceforge:footer:end -->
 
 ## License
 
