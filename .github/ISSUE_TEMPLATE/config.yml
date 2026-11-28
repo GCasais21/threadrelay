@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security vulnerability
-    url: https://github.com/GCasais21/threadrelay/security/advisories/new
+    url: https://github.com/traceforge-lab/threadrelay/security/advisories/new
     about: Report vulnerabilities privately.

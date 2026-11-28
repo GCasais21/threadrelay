@@ -19,7 +19,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/GCasais21/threadrelay.git"
+    "url": "https://github.com/traceforge-lab/threadrelay.git"
   },
   "keywords": [
     "claude-code",
@@ -49,9 +49,9 @@
     "CHANGELOG.md",
     "LICENSE"
   ],
-  "homepage": "https://github.com/GCasais21/threadrelay#readme",
+  "homepage": "https://github.com/traceforge-lab/threadrelay#readme",
   "bugs": {
-    "url": "https://github.com/GCasais21/threadrelay/issues"
+    "url": "https://github.com/traceforge-lab/threadrelay/issues"
   },
-  "author": "TraceForge (https://github.com/GCasais21)"
+  "author": "TraceForge (https://github.com/traceforge-lab)"
 }
