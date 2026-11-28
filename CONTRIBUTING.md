@@ -41,6 +41,6 @@ claude --plugin-dir /path/to/threadrelay
 1. Bump the version in `package.json`, `src/version.ts`, `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`. A test checks that all four match.
 2. Move the `[Unreleased]` notes into a new version section in `CHANGELOG.md`.
 3. `npm test`, commit, merge to `main`.
-4. Tag: `git tag v0.2.0 && git push origin v0.2.0`. The release workflow runs the tests and publishes the GitHub release.
+4. Publish: push a tag (`git tag v0.3.0 && git push origin v0.3.0`), or open **Actions → release → Run workflow** and enter `0.3.0`. Either way the workflow runs the tests, creates the tag if needed and publishes the GitHub release with the CHANGELOG notes.
 
 Users get the update with `/plugin marketplace update threadrelay`.

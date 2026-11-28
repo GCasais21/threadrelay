@@ -6,6 +6,9 @@ All notable changes to ThreadRelay are documented here. The format follows [Keep
 
 ## [0.2.0] - 2026-11-28
 
+### Added
+- The release workflow can be started from the Actions tab; it creates the tag itself.
+
 ### Changed
 - The whole plugin is now in English: CLI output and errors, skills, demo data and documentation. Portuguese conversations are still fully supported for import and search.
 - Skills renamed: `/threadrelay:retomar` → `/threadrelay:recall`, `/threadrelay:configurar` → `/threadrelay:setup`.
