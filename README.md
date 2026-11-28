@@ -5,8 +5,8 @@
 <p align="center">Recover past project decisions in Claude Code, with sources and optional Codex consultation.</p>
 
 <p align="center">
-  <a href="https://github.com/traceforge-lab/threadrelay/actions/workflows/ci.yml"><img src="https://github.com/traceforge-lab/threadrelay/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/traceforge-lab/threadrelay/releases"><img src="https://img.shields.io/github/v/release/traceforge-lab/threadrelay?include_prereleases" alt="Release"></a>
+  <a href="https://github.com/GCasais21/threadrelay/actions/workflows/ci.yml"><img src="https://github.com/GCasais21/threadrelay/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/GCasais21/threadrelay/releases"><img src="https://img.shields.io/github/v/release/GCasais21/threadrelay?include_prereleases" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License: GPL-3.0"></a>
   <img src="https://img.shields.io/badge/node-%E2%89%A522.13-339933" alt="Node.js 22.13 or later">
   <img src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey" alt="Platforms">
@@ -46,7 +46,7 @@ The modeled reduction is 50% in retrieval interactions, excluding setup, verific
 Inside Claude Code (Node.js 22.13 or later must be installed):
 
 ```
-/plugin marketplace add traceforge-lab/threadrelay
+/plugin marketplace add GCasais21/threadrelay
 /plugin install threadrelay@threadrelay
 /reload-plugins
 ```
@@ -105,18 +105,18 @@ All tools also accept an optional `project`. If it differs from the bound projec
 2. Install the plugin in Claude Code. Inside a Claude Code session:
 
    ```
-   /plugin marketplace add traceforge-lab/threadrelay
+   /plugin marketplace add GCasais21/threadrelay
    /plugin install threadrelay@threadrelay
    ```
 
-   Claude Code 2.1.275 and later also accept `/plugin install threadrelay --marketplace traceforge-lab/threadrelay`. To use a local clone instead of GitHub, run `/plugin marketplace add C:\Users\<you>\threadrelay` and then the same install command.
+   Claude Code 2.1.275 and later also accept `/plugin install threadrelay --marketplace GCasais21/threadrelay`. To use a local clone instead of GitHub, run `/plugin marketplace add C:\Users\<you>\threadrelay` and then the same install command.
 
 3. Restart Claude Code (or run `/reload-plugins`). `/mcp` should list `plugin:threadrelay:threadrelay` as connected, and `/threadrelay:setup` should be available.
 
 4. *Optional:* put the `threadrelay` CLI on your PATH, for managing data from a terminal. The plugin already includes the CLI, and `/threadrelay:setup` uses that copy, so you only need this step if you want to run commands yourself. The built files in `dist\` are committed, so there is no build step:
 
    ```powershell
-   git clone https://github.com/traceforge-lab/threadrelay.git $HOME\threadrelay
+   git clone https://github.com/GCasais21/threadrelay.git $HOME\threadrelay
    cd $HOME\threadrelay
    npm install -g .
    threadrelay --version
